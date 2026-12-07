@@ -1239,11 +1239,11 @@ function payable(t, i){
 }
 
 /* ---------- shell ---------- */
-const PAGES = { finv:'Carrier invoice recon', avv:'Address verification', podv:'POD verification', all:'Consignment Dashboard', act:'Action Center', mm:'MM Consignments', lm:'LM Consignments', tp:'Third Party', rec:'Receivables', pay:'Payables', roster:'Roster', rapp:'Rider app · Delivery (pallets, kegs, extras)' };
+const PAGES = { finv:'Carrier invoice recon', avv:'Address verification', podv:'POD verification', all:'Consignment Dashboard', act:'Action Center', mm:'MM Consignments', lm:'LM Consignments', tp:'Third Party', rec:'Receivables', pay:'Payables', roster:'Roster', rapp:'Rider app · Delivery (assets, extras)' };
 const MENU = [
   ['Consignments', 'box', [['Action Center','act'],['Consignment Dashboard','all'],['Bags'],['Download Requests'],['Upload Requests'],['Coordinator Portal'],['Customer Activity'],['Counter Booking'],['CRM']]],
   ['FM and LM Trips', 'route', [['Pickups'],['Deliveries'],['Trip Manager'],['Consolidated Planning'],['Live Dashboard'],['Tracking'],['Optimisation Requests'],['Requests'],['Slot Management'],['Trip Manager Console'],['LM Consignments','lm']]],
-  ['Rider and Vehicle', 'users', [['Roster','roster'],['Riders'],['Vehicles'],['Rider app · Delivery (pallets, kegs, extras)','rapp']]],
+  ['Rider and Vehicle', 'users', [['Roster','roster'],['Riders'],['Vehicles'],['Rider app · Delivery (assets, extras)','rapp']]],
   ['Middle Mile', 'layers', [['MM Consignments','mm']]],
   ['Finance Operations', 'dollar', [['Receivables','rec'],['Payables','pay']]],
   ['Third Party', 'truck', [['Third Party Dashboard','tp']]],
@@ -3860,7 +3860,7 @@ const A = {
 
 /* ---------- events ---------- */
 /* ===== RIDER APP · EXTRA SERVICES (new step, ISS-299354 / TKT-119695) =====
-   Delivery flow: Delivered -> Assets (pallets + kegs, delivered + picked up) -> Extra Services (multi-select + Coles store number)
+   Delivery flow: Delivered -> Asset capture (pallets + kegs, delivered + picked up; custom screen, own BRD) -> Extra Services (multi-select + Coles store number)
    -> Receiver Relation -> Take Photo -> Signature. Extra services come from Setup > Supplementary Service Master. */
 const RA_MASTER = [
   { code:'HAND_UNLOAD', name:'Hand unload', types:['FORWARD'], rider:true, active:true },
@@ -3891,10 +3891,10 @@ const raOrder = () => RA().mode === 'fail' ? ['task','reason','photo','done'] : 
 function raErrors(){ const r = RA(), out = [];
   if (raStoreOn()) { if (!r.store) out.push('Enter the Coles store number'); else if (!RA_STORE_RX.test(r.store)) out.push('Store number must be 4 digits'); }
   return out; }
-const RA_LBL = { task:'Task details', reason:'Undelivery reason', assets:'Pallets & kegs', extras:'Extra Services', rel:'Receiver Relation', photo:'Take Photo', sign:'Signature', done:'Done' };
+const RA_LBL = { task:'Task details', reason:'Undelivery reason', assets:'Asset capture', extras:'Extra Services', rel:'Receiver Relation', photo:'Take Photo', sign:'Signature', done:'Done' };
 function raBar(){ const r = RA();
   return '<div class="ra-bar">' + raOrder().map((k, i) => { const nw = k === 'assets' || k === 'extras', ex = ['rel','photo'].includes(k);
-    return '<span class="ra-st' + (k === r.step ? ' on' : '') + (nw ? ' nw' : '') + (ex ? ' ex' : '') + '">' + (i ? '<i>›</i>' : '') + RA_LBL[k] + (k === 'assets' ? ' <b>CHANGED</b>' : k === 'extras' ? ' <b>NEW</b>' : '') + '</span>'; }).join('') + '</div>'; }
+    return '<span class="ra-st' + (k === r.step ? ' on' : '') + (nw ? ' nw' : '') + (ex ? ' ex' : '') + '">' + (i ? '<i>›</i>' : '') + RA_LBL[k] + (k === 'assets' ? ' <b>CUSTOM</b>' : k === 'extras' ? ' <b>NEW</b>' : '') + '</span>'; }).join('') + '</div>'; }
 function raPhone(inner, title, foot, sub){
   return '<div class="ra-phone"><div class="ra-sb"><span>10:42</span><span>4G ▮▮▮ 82%</span></div>'
     + (title ? '<div class="ra-hd"><button data-act="raBack" aria-label="Back">←</button><span>' + title + '</span></div>' : '')
@@ -3916,7 +3916,7 @@ function raScreen(){
   if (r.step === 'assets') return raPhone('<div class="ra-mut" style="margin:0 0 10px">Count what you left and what you took back. This updates the receiver’s pallet and keg balance.</div>'
     + '<div class="ra-grp">Pallets</div>' + raCounter('palD', 'Delivered', 'Pallets left with the receiver', rev ? null : sc.pc.pallet) + raCounter('palP', 'Picked up', 'Empty pallets collected', null)
     + '<div class="ra-grp">Kegs</div>' + raCounter('kegD', 'Delivered', 'Full kegs left with the receiver', rev ? null : sc.pc.keg) + raCounter('kegP', 'Picked up', rev ? 'Empty kegs collected on this return' : 'Empty kegs collected', rev ? sc.pc.keg : null),
-    'Pallets & kegs', '<button class="ra-btn grn" data-act="raNext">NEXT</button>', subl);
+    'Asset capture', '<button class="ra-btn grn" data-act="raNext">NEXT</button>', subl);
   if (r.step === 'extras') {
     const off = raOffered(), errs = raErrors(), on = raStoreOn();
     const dd = '<div class="ra-lbl">Extra services <span class="ra-opt-l">optional</span></div>'
@@ -3951,7 +3951,7 @@ function raSaved(){
 function pageRapp(){
   const r = RA();
   const edge = [
-    ['Pallets & kegs','Replaces today’s EPAL Handling step. Four counters: pallets delivered, pallets picked up, kegs delivered, kegs picked up. Delivered is prefilled from the pallet and keg pieces scanned on the SO; picked up starts at 0. A delivered count that differs from the SO is flagged to the transport manager. On a return pickup (SR) the kegs on the SR are prefilled as picked up.'],
+    ['Asset capture','Custom screen (own BRD), replaces today’s EPAL Handling. Four counters: pallets delivered, pallets picked up, kegs delivered, kegs picked up. Delivered is prefilled from the pallet and keg pieces scanned on the SO; picked up starts at 0. A delivered count that differs from the SO is flagged to the transport manager. On a return pickup (SR) the kegs on the SR are prefilled as picked up.'],
     ['Extra services','Optional multi-select. Only services that are active and switched on for the Rider app, and valid for a delivery or a return, are listed. Nothing selected = no request. No quantities on this screen.'],
     ['Coles store number','At the bottom of the Extra Services screen. Greyed out unless the receiver is Coles (flag on the receiver in the address book). For Coles it is mandatory: 4 digits in this demo, the real rule comes from config. Prefilled from the address book when known; a change is flagged to the transport manager.'],
     ['Partial delivery','Same screens. Delivered counts are prefilled from the pieces actually scanned.'],
@@ -3960,7 +3960,7 @@ function pageRapp(){
     ['Offline','Entries are saved on the phone and sent with the delivery.'],
     ['After Done','The driver can’t edit. The transport manager corrects counts and extras on the dashboard.'],
   ];
-  return '<div class="ph"><div><h1>Rider app · Delivery: pallets & kegs, extra services</h1><div class="small muted">Delivery flow change · TKT-119695 / ISS-299354 · extra services from Setup › Supplementary Service Master</div></div></div>'
+  return '<div class="ph"><div><h1>Rider app · Delivery: asset capture, extra services</h1><div class="small muted">Delivery flow change · TKT-119695 / ISS-299354 · extra services from Setup › Supplementary Service Master</div></div></div>'
     + '<section class="card ra-scen"><span class="small"><b>Try a stop:</b></span>' + Object.entries(RA_SCEN).map(([k, v]) => '<button class="btn sm' + (r.scen === k ? ' pri' : '') + '" data-act="raScen" data-arg="' + k + '">' + v.l + '</button>').join('') + '</section>'
     + raBar()
     + '<div class="ra-wrap"><div>' + raScreen() + '</div><div class="ra-side">' + raSaved()
