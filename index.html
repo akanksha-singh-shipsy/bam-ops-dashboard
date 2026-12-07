@@ -948,6 +948,10 @@ button.run{width:100%;text-align:left;font:inherit;cursor:pointer;background:#ff
 .ra-qty button[disabled]{color:#D0D5DD;cursor:not-allowed}
 .ra-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ra-chip{display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);color:var(--brand);border-radius:16px;padding:5px 6px 5px 12px;font-size:13px}.ra-chip button{border:0;background:none;color:var(--brand);cursor:pointer;font-size:11px}
 .ra-stw{margin-top:22px;padding-top:14px;border-top:1px solid #EAECF0}.ra-stw.dis .ra-lbl{color:#98A2B3}
+.ra-as.del{border-left:4px solid #12B76A;background:#F6FEF9}.ra-as.pick{border-left:4px solid #E5313A;background:#FFFBFA}
+.ra-ro{min-width:64px;text-align:center;font-size:20px;font-weight:700;color:#027A48;border:1px solid #A6F4C5;background:#fff;border-radius:6px;padding:6px 10px}
+.ra-qty2{display:flex;align-items:center;gap:6px}.ra-qty2 span{min-width:40px;text-align:center;font-size:20px;font-weight:700;color:#B42318}
+.ra-qty2 button{width:44px;height:38px;border:0;border-radius:6px;font-size:20px;cursor:pointer}.ra-qty2 .m{background:#FEE4E2;color:#B42318}.ra-qty2 .p{background:#D1FADF;color:#027A48}.ra-qty2 button[disabled]{opacity:.45;cursor:not-allowed}
 @media (max-width:980px){.ra-wrap{grid-template-columns:1fr}}
 </style>
 <div id="app"></div>
@@ -3901,11 +3905,11 @@ function raPhone(inner, title, foot, sub){
     + (sub ? '<div class="ra-sub">' + sub + '</div>' : '')
     + '<div class="ra-body">' + inner + '</div>' + (foot ? '<div class="ra-ft">' + foot + '</div>' : '') + '</div>'; }
 const raPcs = sc => ['carton','pallet','keg'].filter(t => sc.pc[t]).map(t => sc.pc[t] + ' ' + t + (sc.pc[t] > 1 ? 's' : '')).join(' · ');
-function raCounter(key, title, help, planned){
-  const v = RA().as[key], diff = planned != null && v !== planned;
-  return '<div class="ra-as"><div class="ra-ash"><b>' + title + '</b><span class="ra-mut">' + help + '</span></div>'
-    + '<div class="ra-qty"><button data-act="raAs" data-arg="' + key + '|-"' + (v ? '' : ' disabled') + '>−</button><span>' + v + '</span><button data-act="raAs" data-arg="' + key + '|+">+</button></div>'
-    + (diff ? '<div class="ra-warn">SO has ' + planned + '. The difference is flagged to the transport manager.</div>' : '') + '</div>'; }
+function raCounter(key, title, help, kind){
+  const v = RA().as[key];
+  if (kind === 'del') return '<div class="ra-as del"><div class="ra-ash"><b>' + title + '</b><span class="ra-mut">' + help + '</span></div><div class="ra-ro">' + v + '</div></div>';
+  return '<div class="ra-as pick"><div class="ra-ash"><b>' + title + '</b><span class="ra-mut">' + help + '</span></div>'
+    + '<div class="ra-qty2"><button class="m" data-act="raAs" data-arg="' + key + '|-"' + (v ? '' : ' disabled') + '>−</button><span>' + v + '</span><button class="p" data-act="raAs" data-arg="' + key + '|+">+</button></div></div>'; }
 function raScreen(){
   const r = RA(), sc = raSc(), subl = sc.so + ' · ' + sc.cust, rev = sc.type === 'REVERSE';
   if (r.step === 'task') return raPhone('<div class="ra-card"><div class="ra-k">' + sc.so + '</div><div class="ra-pill">PREMIUM</div><div class="ra-rcv">' + esc(sc.rcv) + '</div><div class="ra-mut">' + esc(sc.addr) + '</div></div>'
@@ -3913,10 +3917,10 @@ function raScreen(){
     sc.so, '<button class="ra-btn red" data-act="raDel" data-arg="fail">→ ' + (rev ? 'NOT PICKED UP' : 'UNDELIVERED') + '</button><button class="ra-btn grn" data-act="raDel" data-arg="ok">→ ' + (rev ? 'PICKED UP' : 'DELIVERED') + '</button>');
   if (r.step === 'reason') return raPhone(['Customer Closed','Incorrect Address','No Access','No time','Outside Delivery Window','Other'].map(x => '<button class="ra-opt' + (r.reason === x ? ' on' : '') + '" data-act="raReason" data-arg="' + x + '"><span class="ra-rad"></span>' + x + '</button>').join(''), 'Undelivery reason',
     '<button class="ra-btn grn" data-act="raNext"' + (r.reason ? '' : ' disabled') + '>NEXT</button>', subl);
-  if (r.step === 'assets') return raPhone('<div class="ra-mut" style="margin:0 0 10px">Count what you left and what you took back. This updates the receiver’s pallet and keg balance.</div>'
-    + '<div class="ra-grp">Pallets</div>' + raCounter('palD', 'Delivered', 'Pallets left with the receiver', rev ? null : sc.pc.pallet) + raCounter('palP', 'Picked up', 'Empty pallets collected', null)
-    + '<div class="ra-grp">Kegs</div>' + raCounter('kegD', 'Delivered', 'Full kegs left with the receiver', rev ? null : sc.pc.keg) + raCounter('kegP', 'Picked up', rev ? 'Empty kegs collected on this return' : 'Empty kegs collected', rev ? sc.pc.keg : null),
-    'Asset capture', '<button class="ra-btn grn" data-act="raNext">NEXT</button>', subl);
+  if (r.step === 'assets') return raPhone('<div class="ra-grp">Pallets</div>' + raCounter('palD', 'Pallets delivered', 'From the pieces you scanned', 'del') + raCounter('palP', 'Pallets picked up', 'How many empty pallets did you collect?', 'pick')
+    + '<div class="ra-grp">Kegs</div>' + raCounter('kegD', 'Kegs delivered', 'From the pieces you scanned', 'del') + raCounter('kegP', 'Kegs picked up', 'How many empty kegs did you collect?', 'pick')
+    + '<div class="ra-mut" style="margin-top:10px;text-align:center">This entry is recorded in the asset ledger for this receiver.</div>',
+    'Asset capture', '<button class="ra-btn grn" data-act="raNext">SAVE ASSET COUNT</button>', subl);
   if (r.step === 'extras') {
     const off = raOffered(), errs = raErrors(), on = raStoreOn();
     const dd = '<div class="ra-lbl">Extra services <span class="ra-opt-l">optional</span></div>'
@@ -3951,10 +3955,10 @@ function raSaved(){
 function pageRapp(){
   const r = RA();
   const edge = [
-    ['Asset capture','Custom screen (own BRD), replaces today’s EPAL Handling. Four counters: pallets delivered, pallets picked up, kegs delivered, kegs picked up. Delivered is prefilled from the pallet and keg pieces scanned on the SO; picked up starts at 0. A delivered count that differs from the SO is flagged to the transport manager. On a return pickup (SR) the kegs on the SR are prefilled as picked up.'],
+    ['Asset capture','Custom screen (own BRD), replaces today’s EPAL Handling. Delivered pallets and kegs are filled in automatically from the pieces scanned at the stop (read only, green). Picked up pallets and kegs are entered by the driver with − / + (red). On a return pickup (SR) the kegs scanned on the SR count as picked up.'],
     ['Extra services','Optional multi-select. Only services that are active and switched on for the Rider app, and valid for a delivery or a return, are listed. Nothing selected = no request. No quantities on this screen.'],
     ['Coles store number','At the bottom of the Extra Services screen. Greyed out unless the receiver is Coles (flag on the receiver in the address book). For Coles it is mandatory: 4 digits in this demo, the real rule comes from config. Prefilled from the address book when known; a change is flagged to the transport manager.'],
-    ['Partial delivery','Same screens. Delivered counts are prefilled from the pieces actually scanned.'],
+    ['Partial delivery','Same screens. Delivered counts come from the pieces actually scanned, so a pallet not handed over is not counted.'],
     ['Failed delivery','Goes reason → photo, without these screens. Open point: allow picking up empty pallets or kegs on a failed delivery?'],
     ['Several SOs at one stop','Pallets and kegs: once per stop (they belong to the receiver, not the SO). Extras and store number: once per SO. Open point to confirm.'],
     ['Offline','Entries are saved on the phone and sent with the delivery.'],
