@@ -985,6 +985,16 @@ button.run{width:100%;text-align:left;font:inherit;cursor:pointer;background:#ff
 .al-seg{display:flex;border:1px solid #D0D5DD;border-radius:6px;overflow:hidden}.al-seg button{flex:1;border:0;background:#fff;padding:9px;font-size:13px;cursor:pointer}.al-seg button.on{background:#101828;color:#fff;font-weight:600}
 .al-types{display:grid;grid-template-columns:1fr 1fr;gap:6px}.al-types button{display:flex;align-items:center;gap:6px;border:1px solid #D0D5DD;border-radius:6px;background:#fff;padding:9px;font-size:13px;cursor:pointer}.al-types button.on{border-color:var(--brand);background:var(--brand-soft);font-weight:600}
 .al-sv{display:flex;gap:8px;margin:12px 0}.al-sv div{flex:1;background:#F9FAFB;border-radius:8px;padding:10px;text-align:center}.al-sv b{display:block;font-size:22px}.al-sv span{font-size:12px;color:#667085}
+.ra-phone.ho .ra-hd{background:#0B2E6B;color:#fff;border-bottom:0}.ra-phone.ho .ra-hd button{color:#fff}
+.al-mg{display:flex;justify-content:space-between;border:1px solid #EAECF0;border-radius:6px;padding:10px 12px;margin-bottom:6px;font-size:14px;color:#344054}.al-mg.on{border-color:#0B2E6B;font-weight:600}.al-new{font-size:9px;background:#FEF0C7;color:#B54708;padding:1px 4px;border-radius:4px;margin-left:6px}
+.al-ms{display:block;width:100%;text-align:left;border:0;background:#EFF4FF;color:#0B2E6B;padding:10px 24px;margin-bottom:4px;border-radius:6px;font-size:14px;cursor:pointer}
+.al-bal{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:10px}.al-bal div{background:#F9FAFB;border-radius:6px;padding:6px;text-align:center;font-size:10.5px;color:#667085}.al-bal b{display:block;font-size:17px;color:#101828}
+.al-srch{display:flex;gap:6px}.al-srch .ra-in{padding:9px 10px;font-size:13px}.al-cal{border:0;background:#0B2E6B;border-radius:6px;width:42px;cursor:pointer}
+.al-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.al-chips button{border:0;background:#EAECF0;color:#475467;border-radius:4px;padding:6px 9px;font-size:12px;cursor:pointer}.al-chips button.on{background:#0B2E6B;color:#fff}
+.al-day{display:flex;justify-content:space-between;font-size:13px;margin:10px 0 6px}.al-day i{font-style:normal;font-weight:600}
+.al-ln2{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #F2F4F7;border-left:4px solid;border-radius:6px;background:#fff;padding:9px 10px;margin-bottom:6px;text-align:left;cursor:pointer;font:inherit;font-size:13px}
+.al-tag{font-size:11px;border-radius:4px;padding:2px 6px;font-weight:600}
+.al-form .ra-lbl{margin-top:12px}.al-form .ra-lbl:first-child{margin-top:0}
 </style>
 <div id="app"></div>
 
@@ -4142,51 +4152,66 @@ const AL_SEED = [
   { id:'AL-0022', d:'07 Dec 11:05', acct:'MEL', at:'KEG', q:2, src:'LM pickup', ref:'SR PRE00160', by:'Driver BAMMEL10', cp:'Fitzroy Taphouse' },
   { id:'AL-0023', d:'07 Dec 16:30', acct:'MEL', at:'CHEP', q:-3, src:'Adjustment', ref:'—', by:'Scott (TM)', reason:'Damaged', note:'3 broken CHEP in bay 4' },
 ];
-function alInit(){ return { step:'home', lines:AL_SEED.map(x => Object.assign({}, x)), f:alBlank(), last:null, sel:null, filter:'ALL', tried:false }; }
-function alBlank(){ return { acct:'HUB', rcv:'', at:'CHEP', dir:'-', q:0, reason:'', ref:'', note:'', photo:false, rev:null }; }
+function alInit(){ return { step:'menu', q:'', lines:AL_SEED.map(x => Object.assign({}, x)), f:alBlank(), last:null, sel:null, filter:'ALL', tried:false }; }
+function alBlank(){ return { acct:'HUB', rcv:'', at:'', dir:'', q:0, reason:'', ref:'', note:'', photo:false, rev:null }; }
 const AL = () => S.al || (S.al = alInit());
 const alBal = (k, acct) => AL().lines.filter(l => l.acct === (acct || 'MEL') && l.at === k).reduce((a, l) => a + l.q, 0);
 const alT = k => AL_TYPES.find(t => t.k === k);
 function alErrs(){ const f = AL().f, e = [];
-  if (f.acct === 'RCV' && !f.rcv) e.push('Pick the receiver');
+  if (!f.dir) e.push('Select the action'); if (f.acct === 'RCV' && !f.rcv) e.push('Pick the receiver'); if (!f.at) e.push('Select the asset type');
   if (!f.q) e.push('Quantity must be more than 0');
   if (!f.reason) e.push('Pick a reason');
   if (!f.note.trim()) e.push('Add a note');
   return e; }
+const alPh = (...x) => raPhone(...x).replace('class="ra-phone"', 'class="ra-phone ho"');
+const AL_CAT = { 'LM delivery':['Delivery','#1D4ED8'], 'LM pickup':['Return','#D92D20'], 'MM dispatch':['Middle mile','#7A5AF8'], 'MM receive':['Middle mile','#7A5AF8'], 'Adjustment':['Adjustment','#B54708'], 'Opening balance':['Opening','#027A48'] };
+const AL_CHIPS = [['ALL','All'],['Delivery','Delivery'],['Return','Returns'],['Middle mile','Middle mile'],['Adjustment','Adjustments']];
+function alMenu(){
+  const g = ['Trip','Consignment','Loading','Unloading','Sorting','Inbound','Outbound','Shelf','Bags'];
+  return alPh(g.map(x => '<div class="al-mg">' + x + '<span>⌄</span></div>').join('')
+    + '<div class="al-mg on">Asset Handling <b class="al-new">CUSTOM</b><span>⌃</span></div><button class="al-ms" data-act="alNew">Manual entry</button><button class="al-ms" data-act="alHome">Ledger</button>',
+    'Dashboard', '', 'Melbourne DC · MEL_UAT'); }
 function alHome(){
-  const a = AL(), rows = a.lines.filter(l => l.acct === 'MEL' && (a.filter === 'ALL' || l.at === a.filter)).slice().reverse();
-  return raPhone('<div class="al-hub">📍 Melbourne DC · MEL_UAT</div>'
-    + '<div class="al-cards">' + AL_TYPES.map(t => '<button class="al-card' + (a.filter === t.k ? ' on' : '') + '" data-act="alFilter" data-arg="' + t.k + '"><span class="al-dot" style="background:' + t.c + '"></span><b>' + alBal(t.k) + '</b><span>' + t.l + '</span></button>').join('') + '</div>'
-    + '<div class="al-lh"><b>Ledger</b><span class="ra-mut">' + (a.filter === 'ALL' ? 'All asset types' : alT(a.filter).l + ' · <a href="#" data-act="alFilter" data-arg="ALL">show all</a>') + '</span></div>'
-    + rows.map(l => '<button class="al-ln" data-act="alOpen" data-arg="' + l.id + '"><div><b>' + l.src + '</b><div class="ra-mut" style="margin:0">' + l.d + ' · ' + esc(l.ref) + (l.cp ? ' · ' + esc(l.cp) : '') + '</div></div><span class="al-q ' + (l.q < 0 ? 'neg' : 'pos') + '">' + (l.q > 0 ? '+' : '') + l.q + ' <small>' + alT(l.at).l + '</small></span></button>').join(''),
-    'Asset ledger', '<button class="ra-btn grn" data-act="alNew">+ ADD ADJUSTMENT</button>', 'Hub balance = opening balance + every movement since');
+  const a = AL(), q = (a.q || '').toLowerCase();
+  const rows = a.lines.filter(l => l.acct === 'MEL' && (a.filter === 'ALL' || (AL_CAT[l.src] || [])[0] === a.filter) && (!q || ((l.cp || '') + ' ' + l.ref).toLowerCase().includes(q))).slice().reverse();
+  const days = {}; rows.forEach(l => (days[l.d.slice(0, 6)] = days[l.d.slice(0, 6)] || []).push(l));
+  return alPh('<div class="al-bal">' + AL_TYPES.map(t => '<div><span class="al-dot" style="background:' + t.c + '"></span><b>' + alBal(t.k) + '</b><span>' + t.l.replace(' pallet', '') + '</span></div>').join('') + '</div>'
+    + '<div class="al-srch"><input id="alQ" class="ra-in" placeholder="Search receiver, SO or trip" value="' + esc(a.q || '') + '"><button class="al-cal" aria-label="Date filter">📅</button></div>'
+    + '<div class="al-chips">' + AL_CHIPS.map(([k, l]) => '<button class="' + (a.filter === k ? 'on' : '') + '" data-act="alFilter" data-arg="' + k + '">' + l + '</button>').join('') + '</div>'
+    + '<div class="al-lh"><b>Ledger</b><span class="ra-mut">Melbourne DC · all asset types</span></div>'
+    + (rows.length ? '' : '<div class="ra-empty">No lines</div>')
+    + Object.entries(days).map(([d, ls]) => { const pin = ls.filter(l => l.q > 0).reduce((x, l) => x + l.q, 0), pout = ls.filter(l => l.q < 0).reduce((x, l) => x + l.q, 0);
+      return '<div class="al-day"><b>' + d + '</b><span><i class="ra-g">+' + pin + '</i> | <i class="ra-red">' + pout + '</i></span></div>'
+        + ls.map(l => { const c = AL_CAT[l.src] || ['', '#667085'];
+          return '<button class="al-ln2" style="border-left-color:' + c[1] + '" data-act="alOpen" data-arg="' + l.id + '"><div><span class="al-tag" style="color:' + c[1] + ';background:' + c[1] + '14">' + c[0] + '</span> <b>' + esc(l.cp || l.reason || l.src) + '</b><div class="ra-mut" style="margin:2px 0 0">' + esc(l.ref) + ' · ' + alT(l.at).l + '</div></div><span class="al-q ' + (l.q < 0 ? 'neg' : 'pos') + '">' + (l.q > 0 ? '+' : '') + l.q + ' ›</span></button>'; }).join(''); }).join(''),
+    'Asset ledger', '<button class="ra-btn grn" data-act="alNew">+ MANUAL ENTRY</button>');
 }
 function alAdd(){
-  const a = AL(), f = a.f, errs = alErrs(), t = alT(f.at), bal = f.acct === 'HUB' ? alBal(f.at) : null;
-  const seg = (k, opts) => '<div class="al-seg">' + opts.map(([v, l]) => '<button class="' + (f[k] === v ? 'on' : '') + '" data-act="alSet" data-arg="' + k + '|' + v + '">' + l + '</button>').join('') + '</div>';
-  return raPhone((f.rev ? '<div class="rl-toast">Reversing ' + f.rev + '. A new line is added; the old line stays.</div>' : '')
-    + '<div class="ra-lbl">Account</div>' + seg('acct', [['HUB','This hub (MEL)'],['RCV','A receiver']])
-    + (f.acct === 'RCV' ? '<select id="alRcv" class="ra-in" style="margin-top:8px"><option value="">Search the address book…</option>' + AL_RCV.map(r => '<option value="' + r.code + '"' + (f.rcv === r.code ? ' selected' : '') + '>' + r.n + ' · ' + r.code + '</option>').join('') + '</select>' : '')
-    + '<div class="ra-lbl" style="margin-top:14px">Asset type</div><div class="al-types">' + AL_TYPES.map(x => '<button class="' + (f.at === x.k ? 'on' : '') + '" data-act="alSet" data-arg="at|' + x.k + '"><span class="al-dot" style="background:' + x.c + '"></span>' + x.l + '</button>').join('') + '</div>'
-    + '<div class="ra-lbl" style="margin-top:14px">Adjustment</div>' + seg('dir', [['+','Add to balance'],['-','Remove from balance']])
-    + '<div class="ra-as ' + (f.dir === '+' ? 'del' : 'pick') + '" style="margin-top:8px"><div class="ra-ash"><b>' + (f.dir === '+' ? 'Add' : 'Remove') + ' ' + t.l + 's</b><span class="ra-mut">' + (bal !== null ? 'Balance now ' + bal + ' → ' + (bal + (f.dir === '+' ? f.q : -f.q)) : 'Receiver balance changes by this amount') + '</span></div>'
-    + '<div class="ra-qty2"><button class="m" data-act="alQ" data-arg="-"' + (f.q ? '' : ' disabled') + '>−</button><span style="color:' + (f.dir === '+' ? '#027A48' : '#B42318') + '">' + f.q + '</span><button class="p" data-act="alQ" data-arg="+">+</button></div></div>'
-    + '<div class="ra-lbl" style="margin-top:12px">Reason <span class="ra-req">*</span></div><select id="alReason" class="ra-in"><option value="">Pick a reason</option>' + AL_REASONS.map(r => '<option' + (f.reason === r ? ' selected' : '') + '>' + r + '</option>').join('') + '</select>'
-    + '<div class="ra-lbl" style="margin-top:12px">Reference <span class="ra-opt-l">optional · SO, SR or trip</span></div><input id="alRef" class="ra-in" placeholder="e.g. PRE00147 or MM-0045" value="' + esc(f.ref) + '">'
-    + '<div class="ra-lbl" style="margin-top:12px">Note <span class="ra-req">*</span></div><input id="alNote" class="ra-in" placeholder="What happened" value="' + esc(f.note) + '">'
-    + '<button class="ra-ph' + (f.photo ? ' ok' : '') + '" data-act="alPhoto">' + (f.photo ? '📷 Photo added' : '📷 Add photo (optional)') + '</button>'
+  const a = AL(), f = a.f, errs = alErrs(), bal = f.acct === 'HUB' ? alBal(f.at) : null;
+  const sel = (id, ph, opts, v) => '<select id="' + id + '" class="ra-in"><option value="">' + ph + '</option>' + opts.map(([k, l]) => '<option value="' + k + '"' + (v === k ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>';
+  return alPh((f.rev ? '<div class="rl-toast">Reversing ' + f.rev + '. A new line is added; the old line stays.</div>' : '') + '<div class="al-form">'
+    + '<div class="ra-lbl">Select Action <span class="ra-req">*</span></div>' + sel('alDir', 'Select action', [['+','Asset incoming (add to balance)'],['-','Asset outgoing (remove from balance)']], f.dir)
+    + '<div class="ra-lbl">Account <span class="ra-req">*</span></div><div class="al-seg">' + [['HUB','This hub (MEL)'],['RCV','A receiver']].map(([v, l]) => '<button class="' + (f.acct === v ? 'on' : '') + '" data-act="alSet" data-arg="acct|' + v + '">' + l + '</button>').join('') + '</div>'
+    + (f.acct === 'RCV' ? sel('alRcv', 'Select receiver (address book)', AL_RCV.map(r => [r.code, r.n + ' · ' + r.code]), f.rcv) : '')
+    + '<div class="ra-lbl">Asset type <span class="ra-req">*</span></div>' + sel('alAt', 'Select asset type', AL_TYPES.map(t => [t.k, t.l]), f.at)
+    + '<div class="ra-lbl">Enter Quantity <span class="ra-req">*</span></div><input id="alQty" class="ra-in" inputmode="numeric" placeholder="Quantity" value="' + (f.q || '') + '">'
+    + (bal !== null && f.q ? '<div class="ra-mut">MEL ' + alT(f.at).l + ' balance ' + bal + ' → <b>' + (bal + (f.dir === '+' ? f.q : -f.q)) + '</b></div>' : '')
+    + '<div class="ra-lbl">Reason <span class="ra-req">*</span></div>' + sel('alReason', 'Select reason', AL_REASONS.map(r => [r, r]), f.reason)
+    + '<div class="ra-lbl">Reference <span class="ra-opt-l">optional · SO, SR or trip</span></div><input id="alRef" class="ra-in" placeholder="e.g. PRE00147 or MM-0045" value="' + esc(f.ref) + '">'
+    + '<div class="ra-lbl">Comments <span class="ra-req">*</span></div><input id="alNote" class="ra-in" placeholder="Write a comment" value="' + esc(f.note) + '">'
+    + '<button class="ra-ph' + (f.photo ? ' ok' : '') + '" data-act="alPhoto">' + (f.photo ? '📷 Photo added' : '📷 Add photo (optional)') + '</button></div>'
     + (errs.length && a.tried ? '<div class="ra-err">' + errs.join('<br>') + '</div>' : ''),
-    f.rev ? 'Reverse entry' : 'Add adjustment', '<button class="ra-btn grn" data-act="alSave">SAVE ADJUSTMENT</button>', 'Melbourne DC · entered by Scott (TM)');
+    f.rev ? 'Reverse entry' : 'Manual Entry', '<button class="ra-btn grn" data-act="alSave">SAVE ENTRY</button>', 'Melbourne DC · Scott (TM)');
 }
 function alSaved(){ const l = AL().lines.find(x => x.id === AL().last);
-  return raPhone('<div class="ra-okc">✓</div><div class="ra-rcv" style="text-align:center">Entry saved</div>'
+  return alPh('<div class="ra-okc">✓</div><div class="ra-rcv" style="text-align:center">Entry saved</div>'
     + '<div class="al-sv"><div><b class="' + (l.q < 0 ? 'ra-red' : 'ra-g') + '">' + (l.q > 0 ? '+' : '') + l.q + '</b><span>' + alT(l.at).l + '</span></div><div><b>' + (l.acct === 'MEL' ? alBal(l.at) : '—') + '</b><span>Hub balance now</span></div></div>'
     + alRows(l), 'Asset ledger', '<button class="ra-btn grn" data-act="alHome">DONE</button>'); }
 function alRows(l){ const r = AL_RCV.find(x => x.code === l.acct);
   return [['Entry', l.id], ['Account', l.acct === 'MEL' ? 'Hub · Melbourne DC' : 'Receiver · ' + (r ? r.n : l.acct)], ['Source', l.src], ['Reference', l.ref || '—'], ['Reason', l.reason || '—'], ['Note', l.note || '—'], ['By', l.by], ['Recorded at', l.d]]
     .map(([k, v]) => '<div class="ra-row"><span>' + k + '</span><b>' + esc(v) + '</b></div>').join(''); }
 function alDetail(){ const l = AL().lines.find(x => x.id === AL().sel);
-  return raPhone('<div class="al-sv"><div><b class="' + (l.q < 0 ? 'ra-red' : 'ra-g') + '">' + (l.q > 0 ? '+' : '') + l.q + '</b><span>' + alT(l.at).l + '</span></div></div>' + alRows(l)
+  return alPh('<div class="al-sv"><div><b class="' + (l.q < 0 ? 'ra-red' : 'ra-g') + '">' + (l.q > 0 ? '+' : '') + l.q + '</b><span>' + alT(l.at).l + '</span></div></div>' + alRows(l)
     + '<div class="ra-mut" style="margin-top:10px">Ledger lines can’t be edited or deleted. To fix this line, add a reversing entry.</div>',
     l.id, '<button class="ra-btn red" data-act="alRev" data-arg="' + l.id + '">REVERSE THIS ENTRY</button>'); }
 function alSide(){
@@ -4206,15 +4231,16 @@ function alSide(){
     + '<div class="ra-pan"><h4>To agree in the asset session</h4><dl class="ra-dl">'
     + [['Owner level','Hub (each depot runs its own pallet account) and receiver. Also BAM client?'],['Asset types','CHEP, Loscam, plain pallets, kegs. Keg size (30 L, 19 L) tracked or counts only?'],['Middle mile','Count at trip level on dispatch and receive; who counts and on which device'],['Reasons','Final list of adjustment reasons'],['Permission','Who can adjust; maker-checker needed?'],['Opening balance','Per hub and asset type at go-live; per receiver too?']].map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl></div>';
 }
-function alScreen(){ const s = AL().step; return s === 'add' ? alAdd() : s === 'saved' ? alSaved() : s === 'detail' ? alDetail() : alHome(); }
+function alScreen(){ const s = AL().step; return s === 'menu' ? alMenu() : s === 'add' ? alAdd() : s === 'saved' ? alSaved() : s === 'detail' ? alDetail() : alHome(); }
 function pageAl(){
   return '<div class="ph"><div><h1>Hub Ops app · Asset ledger</h1><div class="small muted">Add or edit asset ledger entries · TKT-119711 · structure is a proposal for the asset session</div></div></div>'
-    + '<div class="rl-bar2"><span>Hub Ops home</span><i>›</i><span class="nw">Asset ledger tile <b>CUSTOM</b></span><i>›</i><span class="nw">Add adjustment <b>CUSTOM</b></span><i>›</i><span class="nw">Entry saved</span></div>'
+    + '<div class="rl-bar2"><button class="btn sm" data-act="alGo" data-arg="menu">Hub Ops menu</button><i>›</i><span class="nw">Asset Handling <b>CUSTOM</b></span><i>›</i><button class="btn sm" data-act="alNew">Manual entry</button><button class="btn sm" data-act="alGo" data-arg="home">Ledger</button><span class="ra-mut" style="margin:0 0 0 8px">Same pattern as Lux EPAL Handling (Manual entry + Ledger); BAM structure</span></div>'
     + '<div class="ra-wrap"><div>' + alScreen() + '</div><div class="ra-side">' + alSide() + '</div></div>'; }
 Object.assign(A, {
-  alFilter(k){ AL().filter = AL().filter === k ? 'ALL' : k; },
+  alFilter(k){ AL().filter = k; },
   alNew(){ const a = AL(); a.f = alBlank(); a.tried = false; a.step = 'add'; },
   alHome(){ AL().step = 'home'; },
+  alGo(k){ AL().step = k; },
   alOpen(id){ const a = AL(); a.sel = id; a.step = 'detail'; },
   alSet(x){ const [k, v] = x.split('|'); AL().f[k] = v; },
   alQ(d){ const f = AL().f; f.q = Math.max(0, f.q + (d === '+' ? 1 : -1)); },
@@ -4225,10 +4251,10 @@ Object.assign(A, {
     a.lines.push({ id, d:'08 Dec ' + new Date().toTimeString().slice(0, 5), acct: f.acct === 'HUB' ? 'MEL' : f.rcv, at:f.at, q: f.dir === '+' ? f.q : -f.q, src: f.reason === 'Opening balance' ? 'Opening balance' : 'Adjustment', ref: f.ref || '—', by:'Scott (TM)', reason:f.reason, note:f.note });
     a.last = id; a.step = 'saved'; },
 });
-document.addEventListener('input', e => { const id = e.target.id; if (!['alRef','alNote'].includes(id) || !S.al) return;
-  S.al.f[id === 'alRef' ? 'ref' : 'note'] = e.target.value; render.keep = true; render(); const n = document.getElementById(id); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
-document.addEventListener('change', e => { const id = e.target.id; if (!['alRcv','alReason'].includes(id) || !S.al) return;
-  S.al.f[id === 'alRcv' ? 'rcv' : 'reason'] = e.target.value; render.keep = true; render(); });
+document.addEventListener('input', e => { const id = e.target.id; if (!['alRef','alNote','alQty','alQ'].includes(id) || !S.al) return;
+  if (id === 'alQ') S.al.q = e.target.value; else if (id === 'alQty') S.al.f.q = parseInt(e.target.value.replace(/\D/g, '') || '0', 10); else S.al.f[id === 'alRef' ? 'ref' : 'note'] = e.target.value; render.keep = true; render(); const n = document.getElementById(id); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
+document.addEventListener('change', e => { const id = e.target.id; if (!['alRcv','alReason','alDir','alAt'].includes(id) || !S.al) return;
+  S.al.f[{ alRcv:'rcv', alReason:'reason', alDir:'dir', alAt:'at' }[id]] = e.target.value; render.keep = true; render(); });
 /* ===== /RIDER APP ===== */
 document.addEventListener('click', e => {
   const t = e.target;
