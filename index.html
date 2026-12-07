@@ -976,6 +976,15 @@ button.run{width:100%;text-align:left;font:inherit;cursor:pointer;background:#ff
 .rl-ck{width:20px;height:20px;border:1.5px solid #98A2B3;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;flex:none}.rl-pc.ok .rl-ck{background:#12B76A;border-color:#12B76A}
 .rl-demo{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 @media (max-width:1300px){.rl-wrap{grid-template-columns:380px 380px}.rl-wrap .ra-side{grid-column:1/-1}}
+.al-hub{font-size:13px;color:#344054;margin-bottom:10px}
+.al-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}.al-card{border:1px solid #EAECF0;border-radius:8px;background:#fff;padding:10px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;font:inherit}.al-card b{font-size:22px}.al-card span:last-child{font-size:12px;color:#667085}.al-card.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+.al-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.al-lh{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 6px;font-size:14px}
+.al-ln{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;border-bottom:1px solid #F2F4F7;background:none;padding:8px 2px;text-align:left;cursor:pointer;font:inherit;font-size:13px}
+.al-q{font-weight:700;font-size:15px;text-align:right;white-space:nowrap}.al-q small{display:block;font-weight:400;font-size:10.5px;color:#667085}.al-q.pos{color:#027A48}.al-q.neg{color:#B42318}
+.al-seg{display:flex;border:1px solid #D0D5DD;border-radius:6px;overflow:hidden}.al-seg button{flex:1;border:0;background:#fff;padding:9px;font-size:13px;cursor:pointer}.al-seg button.on{background:#101828;color:#fff;font-weight:600}
+.al-types{display:grid;grid-template-columns:1fr 1fr;gap:6px}.al-types button{display:flex;align-items:center;gap:6px;border:1px solid #D0D5DD;border-radius:6px;background:#fff;padding:9px;font-size:13px;cursor:pointer}.al-types button.on{border-color:var(--brand);background:var(--brand-soft);font-weight:600}
+.al-sv{display:flex;gap:8px;margin:12px 0}.al-sv div{flex:1;background:#F9FAFB;border-radius:8px;padding:10px;text-align:center}.al-sv b{display:block;font-size:22px}.al-sv span{font-size:12px;color:#667085}
 </style>
 <div id="app"></div>
 
@@ -1266,11 +1275,11 @@ function payable(t, i){
 }
 
 /* ---------- shell ---------- */
-const PAGES = { finv:'Carrier invoice recon', avv:'Address verification', podv:'POD verification', all:'Consignment Dashboard', act:'Action Center', mm:'MM Consignments', lm:'LM Consignments', tp:'Third Party', rec:'Receivables', pay:'Payables', roster:'Roster', rapp:'Rider app · Loading and delivery' };
+const PAGES = { finv:'Carrier invoice recon', avv:'Address verification', podv:'POD verification', all:'Consignment Dashboard', act:'Action Center', mm:'MM Consignments', lm:'LM Consignments', tp:'Third Party', rec:'Receivables', pay:'Payables', roster:'Roster', rapp:'Rider app · Loading and delivery', al:'Hub Ops app · Asset ledger' };
 const MENU = [
   ['Consignments', 'box', [['Action Center','act'],['Consignment Dashboard','all'],['Bags'],['Download Requests'],['Upload Requests'],['Coordinator Portal'],['Customer Activity'],['Counter Booking'],['CRM']]],
   ['FM and LM Trips', 'route', [['Pickups'],['Deliveries'],['Trip Manager'],['Consolidated Planning'],['Live Dashboard'],['Tracking'],['Optimisation Requests'],['Requests'],['Slot Management'],['Trip Manager Console'],['LM Consignments','lm']]],
-  ['Rider and Vehicle', 'users', [['Roster','roster'],['Riders'],['Vehicles'],['Rider app · Loading and delivery','rapp']]],
+  ['Rider and Vehicle', 'users', [['Roster','roster'],['Riders'],['Vehicles'],['Rider app · Loading and delivery','rapp'],['Hub Ops app · Asset ledger','al']]],
   ['Middle Mile', 'layers', [['MM Consignments','mm']]],
   ['Finance Operations', 'dollar', [['Receivables','rec'],['Payables','pay']]],
   ['Third Party', 'truck', [['Third Party Dashboard','tp']]],
@@ -1281,7 +1290,7 @@ const MENU = [
 const groupOf = p => (MENU.find(g => g[2].some(x => x[1] === p)) || ['Consignments'])[0];
 function render(){
   const app = document.getElementById('app'), so = S.open ? findSO(S.open) : null, keep = window.scrollY;
-  app.innerHTML = topBar(so) + (S.menu ? drawer() : '') + '<main class="page' + '' + '">' + (so ? soPage(so) : ({ finv:pageFinv, avv:pageAvv, podv:pagePodv, all:pageAll, mm:pageMM, act:pageAct, lm:pageLM, tp:pageTP, rec:pageRec, pay:pagePay, roster:pageRoster, rapp:pageRapp })[S.page]()) + '</main>'
+  app.innerHTML = topBar(so) + (S.menu ? drawer() : '') + '<main class="page' + '' + '">' + (so ? soPage(so) : ({ finv:pageFinv, avv:pageAvv, podv:pagePodv, all:pageAll, mm:pageMM, act:pageAct, lm:pageLM, tp:pageTP, rec:pageRec, pay:pagePay, roster:pageRoster, rapp:pageRapp, al:pageAl })[S.page]()) + '</main>'
     + (S.rowmenu && findSO(S.rowmenu) ? rowMenu(findSO(S.rowmenu)) : '') + (S.sheet ? sheet() : '') + (S.modal ? modal() : '') + (S.toast ? '<div class="toast" role="status">' + ic('check', 16) + esc(S.toast) + '</div>' : '');
   document.querySelectorAll('[data-ind]').forEach(x => { x.indeterminate = true; });
   if (render.keep) window.scrollTo(0, keep); render.keep = false;
@@ -4115,6 +4124,111 @@ Object.assign(A, {
 });
 document.addEventListener('input', e => { if (e.target.id !== 'rlManual' || !S.rl) return; S.rl.manual = e.target.value.toUpperCase();
   render.keep = true; render(); const n = document.getElementById('rlManual'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
+/* ===== HUB OPS APP · ASSET LEDGER (add / edit adjustments, TKT-119711) =====
+   Structure (proposal, to confirm in the asset session): one ledger line per movement, with an owner account (hub or receiver),
+   asset type, + / − quantity, source (LM delivery, LM pickup, MM dispatch, MM receive, adjustment, opening balance) and reference.
+   Hub balance per asset type = sum of the hub's lines. Lines are never edited; a correction is a new line. */
+const AL_TYPES = [ { k:'CHEP', l:'CHEP pallet', c:'#1D4ED8' }, { k:'LOSCAM', l:'Loscam pallet', c:'#D92D20' }, { k:'PLAIN', l:'Plain pallet', c:'#667085' }, { k:'KEG', l:'Keg', c:'#B54708' } ];
+const AL_REASONS = ['Opening balance','Count correction','Damaged','Lost','Found','Wrong pallet type','Missed exchange at delivery','Line-haul count difference','Other'];
+const AL_RCV = [ { code:'RCV-10231', n:'Toorak Cellars' }, { code:'RCV-10442', n:'Coles Prahran' }, { code:'RCV-10519', n:'Prahran Wine Bar' }, { code:'RCV-10601', n:'Fitzroy Taphouse' } ];
+const AL_SEED = [
+  { id:'AL-0001', d:'01 Dec 09:00', acct:'MEL', at:'CHEP', q:120, src:'Opening balance', ref:'Go-live', by:'Scott (TM)', reason:'Opening balance', note:'Stock count 30 Nov' },
+  { id:'AL-0002', d:'01 Dec 09:00', acct:'MEL', at:'LOSCAM', q:80, src:'Opening balance', ref:'Go-live', by:'Scott (TM)', reason:'Opening balance', note:'Stock count 30 Nov' },
+  { id:'AL-0003', d:'01 Dec 09:00', acct:'MEL', at:'PLAIN', q:40, src:'Opening balance', ref:'Go-live', by:'Scott (TM)', reason:'Opening balance', note:'Stock count 30 Nov' },
+  { id:'AL-0004', d:'01 Dec 09:00', acct:'MEL', at:'KEG', q:60, src:'Opening balance', ref:'Go-live', by:'Scott (TM)', reason:'Opening balance', note:'Stock count 30 Nov' },
+  { id:'AL-0011', d:'06 Dec 05:40', acct:'MEL', at:'CHEP', q:-34, src:'MM dispatch', ref:'Trip MM-0045 → SYD', by:'Yard hand', cp:'SYD (in transit)' },
+  { id:'AL-0014', d:'06 Dec 18:10', acct:'MEL', at:'LOSCAM', q:20, src:'MM receive', ref:'Trip MM-0039 ← SYD', by:'Yard hand', cp:'SYD' },
+  { id:'AL-0021', d:'07 Dec 10:12', acct:'MEL', at:'CHEP', q:-1, src:'LM delivery', ref:'SO PRE00147', by:'Driver BAMMEL10', cp:'Toorak Cellars' },
+  { id:'AL-0022', d:'07 Dec 11:05', acct:'MEL', at:'KEG', q:2, src:'LM pickup', ref:'SR PRE00160', by:'Driver BAMMEL10', cp:'Fitzroy Taphouse' },
+  { id:'AL-0023', d:'07 Dec 16:30', acct:'MEL', at:'CHEP', q:-3, src:'Adjustment', ref:'—', by:'Scott (TM)', reason:'Damaged', note:'3 broken CHEP in bay 4' },
+];
+function alInit(){ return { step:'home', lines:AL_SEED.map(x => Object.assign({}, x)), f:alBlank(), last:null, sel:null, filter:'ALL', tried:false }; }
+function alBlank(){ return { acct:'HUB', rcv:'', at:'CHEP', dir:'-', q:0, reason:'', ref:'', note:'', photo:false, rev:null }; }
+const AL = () => S.al || (S.al = alInit());
+const alBal = (k, acct) => AL().lines.filter(l => l.acct === (acct || 'MEL') && l.at === k).reduce((a, l) => a + l.q, 0);
+const alT = k => AL_TYPES.find(t => t.k === k);
+function alErrs(){ const f = AL().f, e = [];
+  if (f.acct === 'RCV' && !f.rcv) e.push('Pick the receiver');
+  if (!f.q) e.push('Quantity must be more than 0');
+  if (!f.reason) e.push('Pick a reason');
+  if (!f.note.trim()) e.push('Add a note');
+  return e; }
+function alHome(){
+  const a = AL(), rows = a.lines.filter(l => l.acct === 'MEL' && (a.filter === 'ALL' || l.at === a.filter)).slice().reverse();
+  return raPhone('<div class="al-hub">📍 Melbourne DC · MEL_UAT</div>'
+    + '<div class="al-cards">' + AL_TYPES.map(t => '<button class="al-card' + (a.filter === t.k ? ' on' : '') + '" data-act="alFilter" data-arg="' + t.k + '"><span class="al-dot" style="background:' + t.c + '"></span><b>' + alBal(t.k) + '</b><span>' + t.l + '</span></button>').join('') + '</div>'
+    + '<div class="al-lh"><b>Ledger</b><span class="ra-mut">' + (a.filter === 'ALL' ? 'All asset types' : alT(a.filter).l + ' · <a href="#" data-act="alFilter" data-arg="ALL">show all</a>') + '</span></div>'
+    + rows.map(l => '<button class="al-ln" data-act="alOpen" data-arg="' + l.id + '"><div><b>' + l.src + '</b><div class="ra-mut" style="margin:0">' + l.d + ' · ' + esc(l.ref) + (l.cp ? ' · ' + esc(l.cp) : '') + '</div></div><span class="al-q ' + (l.q < 0 ? 'neg' : 'pos') + '">' + (l.q > 0 ? '+' : '') + l.q + ' <small>' + alT(l.at).l + '</small></span></button>').join(''),
+    'Asset ledger', '<button class="ra-btn grn" data-act="alNew">+ ADD ADJUSTMENT</button>', 'Hub balance = opening balance + every movement since');
+}
+function alAdd(){
+  const a = AL(), f = a.f, errs = alErrs(), t = alT(f.at), bal = f.acct === 'HUB' ? alBal(f.at) : null;
+  const seg = (k, opts) => '<div class="al-seg">' + opts.map(([v, l]) => '<button class="' + (f[k] === v ? 'on' : '') + '" data-act="alSet" data-arg="' + k + '|' + v + '">' + l + '</button>').join('') + '</div>';
+  return raPhone((f.rev ? '<div class="rl-toast">Reversing ' + f.rev + '. A new line is added; the old line stays.</div>' : '')
+    + '<div class="ra-lbl">Account</div>' + seg('acct', [['HUB','This hub (MEL)'],['RCV','A receiver']])
+    + (f.acct === 'RCV' ? '<select id="alRcv" class="ra-in" style="margin-top:8px"><option value="">Search the address book…</option>' + AL_RCV.map(r => '<option value="' + r.code + '"' + (f.rcv === r.code ? ' selected' : '') + '>' + r.n + ' · ' + r.code + '</option>').join('') + '</select>' : '')
+    + '<div class="ra-lbl" style="margin-top:14px">Asset type</div><div class="al-types">' + AL_TYPES.map(x => '<button class="' + (f.at === x.k ? 'on' : '') + '" data-act="alSet" data-arg="at|' + x.k + '"><span class="al-dot" style="background:' + x.c + '"></span>' + x.l + '</button>').join('') + '</div>'
+    + '<div class="ra-lbl" style="margin-top:14px">Adjustment</div>' + seg('dir', [['+','Add to balance'],['-','Remove from balance']])
+    + '<div class="ra-as ' + (f.dir === '+' ? 'del' : 'pick') + '" style="margin-top:8px"><div class="ra-ash"><b>' + (f.dir === '+' ? 'Add' : 'Remove') + ' ' + t.l + 's</b><span class="ra-mut">' + (bal !== null ? 'Balance now ' + bal + ' → ' + (bal + (f.dir === '+' ? f.q : -f.q)) : 'Receiver balance changes by this amount') + '</span></div>'
+    + '<div class="ra-qty2"><button class="m" data-act="alQ" data-arg="-"' + (f.q ? '' : ' disabled') + '>−</button><span style="color:' + (f.dir === '+' ? '#027A48' : '#B42318') + '">' + f.q + '</span><button class="p" data-act="alQ" data-arg="+">+</button></div></div>'
+    + '<div class="ra-lbl" style="margin-top:12px">Reason <span class="ra-req">*</span></div><select id="alReason" class="ra-in"><option value="">Pick a reason</option>' + AL_REASONS.map(r => '<option' + (f.reason === r ? ' selected' : '') + '>' + r + '</option>').join('') + '</select>'
+    + '<div class="ra-lbl" style="margin-top:12px">Reference <span class="ra-opt-l">optional · SO, SR or trip</span></div><input id="alRef" class="ra-in" placeholder="e.g. PRE00147 or MM-0045" value="' + esc(f.ref) + '">'
+    + '<div class="ra-lbl" style="margin-top:12px">Note <span class="ra-req">*</span></div><input id="alNote" class="ra-in" placeholder="What happened" value="' + esc(f.note) + '">'
+    + '<button class="ra-ph' + (f.photo ? ' ok' : '') + '" data-act="alPhoto">' + (f.photo ? '📷 Photo added' : '📷 Add photo (optional)') + '</button>'
+    + (errs.length && a.tried ? '<div class="ra-err">' + errs.join('<br>') + '</div>' : ''),
+    f.rev ? 'Reverse entry' : 'Add adjustment', '<button class="ra-btn grn" data-act="alSave">SAVE ADJUSTMENT</button>', 'Melbourne DC · entered by Scott (TM)');
+}
+function alSaved(){ const l = AL().lines.find(x => x.id === AL().last);
+  return raPhone('<div class="ra-okc">✓</div><div class="ra-rcv" style="text-align:center">Entry saved</div>'
+    + '<div class="al-sv"><div><b class="' + (l.q < 0 ? 'ra-red' : 'ra-g') + '">' + (l.q > 0 ? '+' : '') + l.q + '</b><span>' + alT(l.at).l + '</span></div><div><b>' + (l.acct === 'MEL' ? alBal(l.at) : '—') + '</b><span>Hub balance now</span></div></div>'
+    + alRows(l), 'Asset ledger', '<button class="ra-btn grn" data-act="alHome">DONE</button>'); }
+function alRows(l){ const r = AL_RCV.find(x => x.code === l.acct);
+  return [['Entry', l.id], ['Account', l.acct === 'MEL' ? 'Hub · Melbourne DC' : 'Receiver · ' + (r ? r.n : l.acct)], ['Source', l.src], ['Reference', l.ref || '—'], ['Reason', l.reason || '—'], ['Note', l.note || '—'], ['By', l.by], ['Recorded at', l.d]]
+    .map(([k, v]) => '<div class="ra-row"><span>' + k + '</span><b>' + esc(v) + '</b></div>').join(''); }
+function alDetail(){ const l = AL().lines.find(x => x.id === AL().sel);
+  return raPhone('<div class="al-sv"><div><b class="' + (l.q < 0 ? 'ra-red' : 'ra-g') + '">' + (l.q > 0 ? '+' : '') + l.q + '</b><span>' + alT(l.at).l + '</span></div></div>' + alRows(l)
+    + '<div class="ra-mut" style="margin-top:10px">Ledger lines can’t be edited or deleted. To fix this line, add a reversing entry.</div>',
+    l.id, '<button class="ra-btn red" data-act="alRev" data-arg="' + l.id + '">REVERSE THIS ENTRY</button>'); }
+function alSide(){
+  const a = AL(), last = a.lines.slice(-6).reverse();
+  const struct = [
+    ['Line id','AL-0023','System'],['Date and time','07 Dec 16:30','System'],['Account (owner)','Hub MEL, or a receiver code','Who holds the assets after this line'],
+    ['Counterparty','Receiver, other hub, “in transit”','The other side of the move'],['Asset type','CHEP / Loscam / plain pallet, keg','Keg size: open'],
+    ['Quantity','+ in, − out','Negative balances allowed'],['Source','LM delivery, LM pickup, MM dispatch, MM receive, Adjustment, Opening balance',''],
+    ['Reference','SO, SR or MM trip','Optional on adjustments'],['BAM client','From the SO','For per-client reports'],['Reason, note, photo','Adjustments only','Reason from a fixed list'],['Who, device','User and app','Audit'] ];
+  const flows = [
+    ['LM delivery (rider asset capture)','Hub −2 CHEP · Receiver +2 CHEP'],['LM pickup / SR','Receiver −2 kegs · Hub +2 kegs'],
+    ['MM dispatch (trip level)','MEL −34 CHEP · in transit +34'],['MM receive (trip level)','in transit −34 · SYD +32 · difference 2 flagged'],
+    ['Adjustment (this screen)','One line on the hub or a receiver, + or −, with reason and note'],['Opening balance','An adjustment dated at go-live, per hub and asset type'] ];
+  return '<div class="ra-pan"><h4>Proposed ledger line (one structure for LM, MM and adjustments)</h4><table class="ra-t"><thead><tr><th>Field</th><th>Example</th><th>Note</th></tr></thead><tbody>' + struct.map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td class="muted">' + r[2] + '</td></tr>').join('') + '</tbody></table></div>'
+    + '<div class="ra-pan"><h4>How each event writes lines</h4><table class="ra-t"><tbody>' + flows.map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>').join('') + '</tbody></table><div class="ra-mut" style="margin-top:6px">Hub balance per asset type = sum of the hub’s lines. Receiver balance = sum of the receiver’s lines.</div></div>'
+    + '<div class="ra-pan"><h4>Last lines saved (live from the phone)</h4><table class="ra-t"><thead><tr><th>Line</th><th>Account</th><th>Type</th><th>Qty</th><th>Source</th><th>Reason</th></tr></thead><tbody>' + last.map(l => '<tr><td>' + l.id + '</td><td>' + (l.acct === 'MEL' ? 'MEL' : (AL_RCV.find(r => r.code === l.acct) || {}).n) + '</td><td>' + alT(l.at).l + '</td><td class="num ' + (l.q < 0 ? 'ra-red' : 'ra-g') + '">' + (l.q > 0 ? '+' : '') + l.q + '</td><td>' + l.src + '</td><td>' + (l.reason || '—') + '</td></tr>').join('') + '</tbody></table></div>'
+    + '<div class="ra-pan"><h4>To agree in the asset session</h4><dl class="ra-dl">'
+    + [['Owner level','Hub (each depot runs its own pallet account) and receiver. Also BAM client?'],['Asset types','CHEP, Loscam, plain pallets, kegs. Keg size (30 L, 19 L) tracked or counts only?'],['Middle mile','Count at trip level on dispatch and receive; who counts and on which device'],['Reasons','Final list of adjustment reasons'],['Permission','Who can adjust; maker-checker needed?'],['Opening balance','Per hub and asset type at go-live; per receiver too?']].map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl></div>';
+}
+function alScreen(){ const s = AL().step; return s === 'add' ? alAdd() : s === 'saved' ? alSaved() : s === 'detail' ? alDetail() : alHome(); }
+function pageAl(){
+  return '<div class="ph"><div><h1>Hub Ops app · Asset ledger</h1><div class="small muted">Add or edit asset ledger entries · TKT-119711 · structure is a proposal for the asset session</div></div></div>'
+    + '<div class="rl-bar2"><span>Hub Ops home</span><i>›</i><span class="nw">Asset ledger tile <b>CUSTOM</b></span><i>›</i><span class="nw">Add adjustment <b>CUSTOM</b></span><i>›</i><span class="nw">Entry saved</span></div>'
+    + '<div class="ra-wrap"><div>' + alScreen() + '</div><div class="ra-side">' + alSide() + '</div></div>'; }
+Object.assign(A, {
+  alFilter(k){ AL().filter = AL().filter === k ? 'ALL' : k; },
+  alNew(){ const a = AL(); a.f = alBlank(); a.tried = false; a.step = 'add'; },
+  alHome(){ AL().step = 'home'; },
+  alOpen(id){ const a = AL(); a.sel = id; a.step = 'detail'; },
+  alSet(x){ const [k, v] = x.split('|'); AL().f[k] = v; },
+  alQ(d){ const f = AL().f; f.q = Math.max(0, f.q + (d === '+' ? 1 : -1)); },
+  alPhoto(){ AL().f.photo = !AL().f.photo; },
+  alRev(id){ const a = AL(), l = a.lines.find(x => x.id === id); a.f = Object.assign(alBlank(), { acct: l.acct === 'MEL' ? 'HUB' : 'RCV', rcv: l.acct === 'MEL' ? '' : l.acct, at:l.at, dir: l.q < 0 ? '+' : '-', q: Math.abs(l.q), reason:'Count correction', ref: id, rev:id }); a.tried = false; a.step = 'add'; },
+  alSave(){ const a = AL(), f = a.f; a.tried = true; if (alErrs().length) return;
+    const id = 'AL-' + String(24 + a.lines.length).padStart(4, '0');
+    a.lines.push({ id, d:'08 Dec ' + new Date().toTimeString().slice(0, 5), acct: f.acct === 'HUB' ? 'MEL' : f.rcv, at:f.at, q: f.dir === '+' ? f.q : -f.q, src: f.reason === 'Opening balance' ? 'Opening balance' : 'Adjustment', ref: f.ref || '—', by:'Scott (TM)', reason:f.reason, note:f.note });
+    a.last = id; a.step = 'saved'; },
+});
+document.addEventListener('input', e => { const id = e.target.id; if (!['alRef','alNote'].includes(id) || !S.al) return;
+  S.al.f[id === 'alRef' ? 'ref' : 'note'] = e.target.value; render.keep = true; render(); const n = document.getElementById(id); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
+document.addEventListener('change', e => { const id = e.target.id; if (!['alRcv','alReason'].includes(id) || !S.al) return;
+  S.al.f[id === 'alRcv' ? 'rcv' : 'reason'] = e.target.value; render.keep = true; render(); });
 /* ===== /RIDER APP ===== */
 document.addEventListener('click', e => {
   const t = e.target;
