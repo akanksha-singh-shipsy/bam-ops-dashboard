@@ -953,6 +953,29 @@ button.run{width:100%;text-align:left;font:inherit;cursor:pointer;background:#ff
 .ra-qty2{display:flex;align-items:center;gap:6px}.ra-qty2 span{min-width:40px;text-align:center;font-size:20px;font-weight:700;color:#B42318}
 .ra-qty2 button{width:44px;height:38px;border:0;border-radius:6px;font-size:20px;cursor:pointer}.ra-qty2 .m{background:#FEE4E2;color:#B42318}.ra-qty2 .p{background:#D1FADF;color:#027A48}.ra-qty2 button[disabled]{opacity:.45;cursor:not-allowed}
 @media (max-width:980px){.ra-wrap{grid-template-columns:1fr}}
+.ra-tabs{display:inline-flex;background:#101828;border-radius:8px;padding:3px;gap:2px;margin-bottom:12px}.ra-tabs button{border:0;background:none;color:#D0D5DD;padding:7px 14px;border-radius:6px;font-weight:600;cursor:pointer;font-size:13px}.ra-tabs button.on{background:#fff;color:#101828}
+.ra-btn.blu{background:#1D4ED8}.ra-btn.blu[disabled]{background:#D0D5DD}
+.rl-bar2{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--ink-3);margin-bottom:12px}.rl-bar2 i{font-style:normal;color:var(--ink-4)}.rl-bar2 .nw{color:#B54708;font-weight:600}.rl-bar2 b,.rl-cap.nw b{font-size:9px;background:#FEF0C7;color:#B54708;padding:1px 4px;border-radius:4px}
+.rl-wrap{display:grid;grid-template-columns:380px 380px 1fr;gap:20px;align-items:start}
+.rl-cap{font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--ink-3);margin:0 0 6px 4px}.rl-cap.nw{color:#B54708}
+.rl-today .ra-phone{opacity:.85}
+.rl-cnt{margin-left:auto;font-size:12px;border:1px solid #D0D5DD;border-radius:12px;padding:2px 8px}
+.rl-cam{height:120px;background:#111;border-radius:6px;color:#98A2B3;font-size:12px;display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:8px}.rl-cam button{position:absolute;top:6px;right:8px;background:none;border:0;color:#fff;font-size:16px;cursor:pointer}
+.rl-man{display:flex;gap:6px;align-items:center}.rl-man .ra-in{padding:9px 10px;font-size:13px}
+.rl-old{display:flex;align-items:center;gap:10px;border-bottom:1px solid #F2F4F7;padding:7px 2px;font-size:13px}.rl-od{width:24px;height:24px;border-radius:50%;background:#344054;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}.rl-del{margin-left:auto;font-size:12px;opacity:.5}
+.rl-tot{background:#EFF4FF;border-radius:8px;padding:10px 12px;margin-bottom:10px;font-size:14px}
+.rl-so{width:100%;text-align:left;background:#fff;border:1px solid #EAECF0;border-radius:8px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font:inherit}.rl-so:hover{border-color:#84ADFF}.rl-so.ok{border-left:4px solid #12B76A}.rl-so.dis{background:#F9FAFB;cursor:not-allowed;opacity:.7}
+.rl-soh{display:flex;align-items:center;gap:8px;font-size:14px}.rl-soh .rl-chip{margin-left:auto}
+.rl-stop{width:20px;height:20px;border-radius:4px;background:#1D4ED8;color:#fff;font-size:11px;display:inline-flex;align-items:center;justify-content:center}
+.rl-pr{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:#475467}.rl-prb{flex:1;height:6px;background:#EAECF0;border-radius:3px;overflow:hidden}.rl-prb i{display:block;height:100%;background:#12B76A}.rl-go{font-size:18px;color:#98A2B3}
+.rl-chip{font-size:10.5px;border-radius:10px;padding:2px 8px;font-weight:600;white-space:nowrap}.rl-chip.ok{background:#D1FADF;color:#027A48}.rl-chip.pr{background:#FEF0C7;color:#B54708}.rl-chip.ns{background:#F2F4F7;color:#475467}.rl-chip.gr{background:#F2F4F7;color:#98A2B3}
+.rl-scan{width:100%;border:0;border-radius:6px;background:#1D4ED8;color:#fff;font-weight:700;padding:12px;font-size:14px;cursor:pointer;margin-bottom:10px;letter-spacing:.4px}.rl-scan.on{background:#101828}
+.rl-toast{border-radius:6px;padding:8px 10px;font-size:12.5px;margin:8px 0;background:#ECFDF3;color:#027A48}.rl-toast.bad{background:#FEF3F2;color:#B42318}
+.rl-sum{font-size:13px;color:#475467;margin:10px 0 6px}
+.rl-pc{display:flex;align-items:center;gap:10px;border:1px solid #EAECF0;border-radius:8px;padding:9px 10px;margin-bottom:6px;font-size:13px}.rl-pc .rl-chip{margin-left:auto}.rl-pc.ok{background:#F6FEF9;border-color:#A6F4C5}
+.rl-ck{width:20px;height:20px;border:1.5px solid #98A2B3;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;flex:none}.rl-pc.ok .rl-ck{background:#12B76A;border-color:#12B76A}
+.rl-demo{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+@media (max-width:1300px){.rl-wrap{grid-template-columns:380px 380px}.rl-wrap .ra-side{grid-column:1/-1}}
 </style>
 <div id="app"></div>
 
@@ -1243,11 +1266,11 @@ function payable(t, i){
 }
 
 /* ---------- shell ---------- */
-const PAGES = { finv:'Carrier invoice recon', avv:'Address verification', podv:'POD verification', all:'Consignment Dashboard', act:'Action Center', mm:'MM Consignments', lm:'LM Consignments', tp:'Third Party', rec:'Receivables', pay:'Payables', roster:'Roster', rapp:'Rider app · Delivery (assets, extras)' };
+const PAGES = { finv:'Carrier invoice recon', avv:'Address verification', podv:'POD verification', all:'Consignment Dashboard', act:'Action Center', mm:'MM Consignments', lm:'LM Consignments', tp:'Third Party', rec:'Receivables', pay:'Payables', roster:'Roster', rapp:'Rider app · Loading and delivery' };
 const MENU = [
   ['Consignments', 'box', [['Action Center','act'],['Consignment Dashboard','all'],['Bags'],['Download Requests'],['Upload Requests'],['Coordinator Portal'],['Customer Activity'],['Counter Booking'],['CRM']]],
   ['FM and LM Trips', 'route', [['Pickups'],['Deliveries'],['Trip Manager'],['Consolidated Planning'],['Live Dashboard'],['Tracking'],['Optimisation Requests'],['Requests'],['Slot Management'],['Trip Manager Console'],['LM Consignments','lm']]],
-  ['Rider and Vehicle', 'users', [['Roster','roster'],['Riders'],['Vehicles'],['Rider app · Delivery (assets, extras)','rapp']]],
+  ['Rider and Vehicle', 'users', [['Roster','roster'],['Riders'],['Vehicles'],['Rider app · Loading and delivery','rapp']]],
   ['Middle Mile', 'layers', [['MM Consignments','mm']]],
   ['Finance Operations', 'dollar', [['Receivables','rec'],['Payables','pay']]],
   ['Third Party', 'truck', [['Third Party Dashboard','tp']]],
@@ -3964,7 +3987,10 @@ function pageRapp(){
     ['Offline','Entries are saved on the phone and sent with the delivery.'],
     ['After Done','The driver can’t edit. The transport manager corrects counts and extras on the dashboard.'],
   ];
-  return '<div class="ph"><div><h1>Rider app · Delivery: asset capture, extra services</h1><div class="small muted">Delivery flow change · TKT-119695 / ISS-299354 · extra services from Setup › Supplementary Service Master</div></div></div>'
+  const tab = S.raTab || 'load';
+  const tabs = '<div class="ra-tabs"><button class="' + (tab === 'load' ? 'on' : '') + '" data-act="raTab" data-arg="load">1 · Loading</button><button class="' + (tab === 'del' ? 'on' : '') + '" data-act="raTab" data-arg="del">2 · Delivery</button></div>';
+  if (tab === 'load') return '<div class="ph"><div><h1>Rider app · Loading by SO</h1><div class="small muted">Custom page after loading start · TKT-119693 · today vs what we build</div></div></div>' + tabs + rlPage();
+  return '<div class="ph"><div><h1>Rider app · Delivery: asset capture, extra services</h1><div class="small muted">Delivery flow change · TKT-119695 / ISS-299354 · extra services from Setup › Supplementary Service Master</div></div></div>' + tabs
     + '<section class="card ra-scen"><span class="small"><b>Try a stop:</b></span>' + Object.entries(RA_SCEN).map(([k, v]) => '<button class="btn sm' + (r.scen === k ? ' pri' : '') + '" data-act="raScen" data-arg="' + k + '">' + v.l + '</button>').join('') + '</section>'
     + raBar()
     + '<div class="ra-wrap"><div>' + raScreen() + '</div><div class="ra-side">' + raSaved()
@@ -3988,6 +4014,107 @@ document.addEventListener('input', e => {
   if (id === 'raName') S.ra.name = e.target.value;
   render.keep = true; render(); const n = document.getElementById(id); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); }
 });
+/* ===== RIDER APP · LOADING BY SO (custom page after Start loading, TKT-119693) =====
+   Today: Consignment Loading -> Quality Check -> Preview -> Pieces Detail (one flat scan list of every piece) -> Freeze trip.
+   New: Consignment Loading -> Quality Check -> Preview -> Load by SO (custom: SO list grouped by consignment reference number)
+   -> tap SO -> SO pieces (SCAN button at top) -> back to list -> Freeze trip (only when every piece is loaded). Rider app only. */
+const RL_SO = [
+  { so:'PRE00147', stop:1, rcv:'Toorak Cellars', addr:'18 Beatty Ave, Armadale', pcs:['carton','carton','carton','pallet'] },
+  { so:'PRE00151', stop:2, rcv:'Coles Prahran', addr:'420 Malvern Rd, Prahran', pcs:['carton','carton','pallet'] },
+  { so:'PRE00153', stop:3, rcv:'Prahran Wine Bar', addr:'95 Chapel St, Windsor', pcs:['carton','carton','keg','keg'] },
+  { so:'PRE00158', stop:4, rcv:'Richmond Bottle Shop', addr:'10 Swan St, Richmond', pcs:['carton','carton'] },
+  { so:'PRE00160', stop:5, rcv:'Fitzroy Taphouse', addr:'14 Gertrude St, Fitzroy', pcs:['keg','keg'], sr:true },
+];
+const rlPid = (so, i) => so + String(i + 1).padStart(3, '0');
+function rlInit(){ return { step:'list', so:null, scan:false, done:{}, toast:null, manual:'', frozen:false }; }
+const RL = () => S.rl || (S.rl = rlInit());
+const rlLoadable = () => RL_SO.filter(s => !s.sr);
+const rlCnt = s => s.pcs.filter((_, i) => RL().done[rlPid(s.so, i)]).length;
+const rlTot = () => rlLoadable().reduce((a, s) => a + s.pcs.length, 0);
+const rlDoneTot = () => rlLoadable().reduce((a, s) => a + rlCnt(s), 0);
+const rlSO = () => RL_SO.find(s => s.so === RL().so);
+function rlScanId(id){
+  const r = RL(), s = rlSO(); id = (id || '').trim().toUpperCase();
+  if (!s) return;
+  const own = s.pcs.map((_, i) => rlPid(s.so, i));
+  if (r.done[id]) { r.toast = { bad:true, t:id + ' is already loaded.' }; return; }
+  if (own.includes(id)) { r.done[id] = true; r.toast = { bad:false, t:id + ' loaded · ' + rlCnt(s) + ' / ' + s.pcs.length }; return; }
+  const other = RL_SO.find(x => id.startsWith(x.so));
+  if (other && other.sr) { r.toast = { bad:true, t:id + ' is a return pickup (' + other.so + '). Pickups are not loaded.' }; return; }
+  if (other) { r.toast = { bad:true, t:id + ' belongs to ' + other.so + ' (stop ' + other.stop + '), not ' + s.so + '. Not loaded.' }; return; }
+  r.toast = { bad:true, t:id + ' is not on this trip. Not loaded.' };
+}
+function rlStatus(s){ const c = rlCnt(s), n = s.pcs.length;
+  if (s.sr) return '<span class="rl-chip gr">Pickup · no loading</span>';
+  return c === n ? '<span class="rl-chip ok">Loaded</span>' : c ? '<span class="rl-chip pr">In progress</span>' : '<span class="rl-chip ns">Not loaded</span>'; }
+function rlNew(){
+  const r = RL(), tot = rlTot(), dn = rlDoneTot(), all = dn === tot;
+  if (r.frozen) return raPhone('<div class="ra-okc">✓</div><div class="ra-rcv" style="text-align:center">Trip frozen</div><div class="ra-mut" style="text-align:center">' + tot + ' pieces of ' + rlLoadable().length + ' SOs loaded. Back to the trip to start it.</div>', 'Load by SO', '<button class="ra-btn blu" data-act="rlReset">START TRIP</button>');
+  if (r.step === 'list') {
+    const rows = RL_SO.map(s => { const c = rlCnt(s), n = s.pcs.length;
+      return '<button class="rl-so' + (s.sr ? ' dis' : '') + (c === n && !s.sr ? ' ok' : '') + '" data-act="rlOpen" data-arg="' + s.so + '"' + (s.sr ? ' disabled' : '') + '>'
+        + '<div class="rl-soh"><span class="rl-stop">' + s.stop + '</span><b>' + s.so + '</b>' + rlStatus(s) + '</div>'
+        + '<div class="ra-mut">' + esc(s.rcv) + ' · ' + esc(s.addr) + '</div>'
+        + (s.sr ? '' : '<div class="rl-pr"><div class="rl-prb"><i style="width:' + Math.round(c / n * 100) + '%"></i></div><span>' + c + ' / ' + n + ' pieces</span><span class="rl-go">›</span></div>') + '</button>'; }).join('');
+    return raPhone('<div class="rl-tot"><div><b>' + dn + ' / ' + tot + '</b> pieces loaded</div><div class="ra-mut">' + rlLoadable().filter(s => rlCnt(s) === s.pcs.length).length + ' of ' + rlLoadable().length + ' SOs complete</div></div>' + rows,
+      'Load by SO', '<button class="ra-btn blu" data-act="rlFreeze"' + (all ? '' : ' disabled') + '>FREEZE TRIP</button>' + (all ? '' : '<div class="ra-mut" style="text-align:center;margin-top:0">Load every piece to freeze the trip</div>'), 'MEL_UAT000027 · BAMMEL10 · ' + RL_SO.length + ' SOs');
+  }
+  const s = rlSO(), c = rlCnt(s), n = s.pcs.length;
+  const scanBox = r.scan ? '<div class="rl-cam"><span>Point the camera at the BAM label</span><button data-act="rlCam" aria-label="Close scanner">✕</button></div>'
+    + '<div class="rl-man"><input id="rlManual" class="ra-in" placeholder="Type piece number" value="' + esc(r.manual) + '"><button class="btn sm pri" data-act="rlAdd">Add</button></div>' : '';
+  const toast = r.toast ? '<div class="rl-toast' + (r.toast.bad ? ' bad' : '') + '">' + (r.toast.bad ? '✕ ' : '✓ ') + esc(r.toast.t) + '</div>' : '';
+  const list = s.pcs.map((t, i) => { const id = rlPid(s.so, i), ok = RL().done[id];
+    return '<div class="rl-pc' + (ok ? ' ok' : '') + '"><span class="rl-ck">' + (ok ? '✓' : '') + '</span><div><b>' + id + '</b><div class="ra-mut" style="margin:0">' + t + '</div></div><span class="rl-chip ' + (ok ? 'ok' : 'ns') + '">' + (ok ? 'Loaded' : 'To load') + '</span></div>'; }).join('');
+  return raPhone('<button class="rl-scan' + (r.scan ? ' on' : '') + '" data-act="rlCam">▣ ' + (r.scan ? 'SCANNING… tap to stop' : 'SCAN') + '</button>' + scanBox + toast
+    + '<div class="rl-sum"><b>' + c + ' / ' + n + '</b> pieces loaded</div>' + list,
+    s.so, '<button class="ra-btn grn" data-act="rlList">' + (c === n ? 'DONE · BACK TO SO LIST' : 'BACK TO SO LIST') + '</button>', 'Stop ' + s.stop + ' · ' + esc(s.rcv));
+}
+function rlToday(){
+  const rows = RL_SO.filter(s => !s.sr).flatMap(s => s.pcs.map((t, i) => rlPid(s.so, i))).slice(0, 9)
+    .map(id => '<div class="rl-old"><span class="rl-od">P</span><div><b>' + id + '</b><div class="ra-mut" style="margin:0">' + id + '</div></div><span class="rl-del">🗑</span></div>').join('');
+  return '<div class="rl-today"><div class="rl-cap">TODAY (standard)</div>' + raPhone('<div class="rl-cam"><span>Camera</span></div><div class="rl-man"><input class="ra-in" placeholder="Consignments Number" disabled><button class="btn sm" disabled>Add</button></div>'
+    + '<div class="ra-mut" style="margin:10px 0 6px">Every piece of the trip in one list, no SO grouping. A piece of any SO is accepted.</div>' + rows + '<div class="ra-mut" style="text-align:center">+ ' + (rlTot() - 9) + ' more</div>',
+    'Pieces Detail <span class="rl-cnt">0 / ' + rlTot() + '</span>', '<button class="ra-btn blu">FREEZE TRIP</button>') + '</div>';
+}
+function rlSide(){
+  const edge = [
+    ['Where it opens','Custom page opened right after the standard loading start (Consignment Loading → Quality Check → Preview). It replaces the flat Pieces Detail list. Rider app only, not Hub Ops.'],
+    ['Grouping','By consignment reference number (SO) only. Each SO shows stop number, receiver, address, pieces loaded / total and a status: Not loaded, In progress, Loaded.'],
+    ['Scan','SCAN button at the top of the SO screen opens the camera; scan stays on until the driver stops it. A handheld scanner works the same. The BAM label number is scanned, never the carrier barcode. If a label can’t be read the driver types the number.'],
+    ['Rejected scans','A piece of another SO, a piece not on the trip, or a piece already loaded is not loaded; the app says why (try the demo buttons). Return pickups (SR) are listed but greyed: they have no loading.'],
+    ['Freeze trip','Only when every piece of every SO is loaded. If a piece can’t be found, the transport manager removes the SO from the trip (back to Unplanned).'],
+    ['Leaving and coming back','Progress is kept on the phone and on the trip; the driver can go back to the list, open another SO, or close the app and continue.'],
+    ['Offline','Scans are saved on the phone and sent when the signal is back. The check of “which SO a piece belongs to” uses the trip data already on the phone.'],
+    ['Saved','Loading start, each piece loaded (scan or typed, who, when), each rejected scan with reason, loading end. Feeds the rider activity log (#36).'],
+  ];
+  const r = RL(), s = rlSO();
+  return '<div class="ra-pan"><h4>Try it</h4><div class="ra-mut">' + (r.step === 'so' && s && r.scan ? 'Scanner is on for ' + s.so + '.' : 'Open an SO and tap SCAN, then use these buttons as if a label was scanned.') + '</div><div class="rl-demo">'
+    + '<button class="btn sm"' + (r.step === 'so' && r.scan ? '' : ' disabled') + ' data-act="rlDemo" data-arg="next">Scan next piece of this SO</button>'
+    + '<button class="btn sm"' + (r.step === 'so' && r.scan ? '' : ' disabled') + ' data-act="rlDemo" data-arg="other">Scan a piece of another SO</button>'
+    + '<button class="btn sm"' + (r.step === 'so' && r.scan ? '' : ' disabled') + ' data-act="rlDemo" data-arg="dup">Scan a piece again</button>'
+    + '<button class="btn sm" data-act="rlDemo" data-arg="all">Load everything (skip)</button><button class="btn sm" data-act="rlReset">Reset</button></div></div>'
+    + '<div class="ra-pan"><h4>Rules and edge cases</h4><dl class="ra-dl">' + edge.map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl></div>'; }
+function rlPage(){
+  return '<div class="rl-bar2"><span>Consignment Loading</span><i>›</i><span>Quality Check</span><i>›</i><span>Preview</span><i>›</i><span class="nw">Load by SO <b>CUSTOM</b></span><i>›</i><span class="nw">SO pieces + SCAN <b>CUSTOM</b></span><i>›</i><span>Freeze trip</span><i>›</i><span>Start trip</span></div>'
+    + '<div class="rl-wrap">' + rlToday() + '<div><div class="rl-cap nw">NEW (custom page)</div>' + rlNew() + '</div><div class="ra-side">' + rlSide() + '</div></div>'; }
+Object.assign(A, {
+  rlOpen(so){ const r = RL(); r.step = 'so'; r.so = so; r.scan = false; r.toast = null; r.manual = ''; },
+  rlList(){ const r = RL(); r.step = 'list'; r.scan = false; r.toast = null; },
+  rlCam(){ const r = RL(); r.scan = !r.scan; r.toast = null; },
+  rlAdd(){ const r = RL(); rlScanId(r.manual); r.manual = ''; },
+  rlFreeze(){ if (rlDoneTot() === rlTot()) RL().frozen = true; },
+  rlReset(){ S.rl = rlInit(); },
+  rlDemo(k){ const r = RL(), s = rlSO();
+    if (k === 'all') { rlLoadable().forEach(x => x.pcs.forEach((_, i) => r.done[rlPid(x.so, i)] = true)); r.toast = null; return; }
+    if (!s) return;
+    if (k === 'next') { const i = s.pcs.findIndex((_, j) => !r.done[rlPid(s.so, j)]); rlScanId(rlPid(s.so, i < 0 ? 0 : i)); }
+    if (k === 'other') { const o = rlLoadable().find(x => x.so !== s.so); rlScanId(rlPid(o.so, 0)); }
+    if (k === 'dup') { const i = s.pcs.findIndex((_, j) => r.done[rlPid(s.so, j)]); rlScanId(rlPid(s.so, i < 0 ? 0 : i)); if (i < 0) { delete r.done[rlPid(s.so, 0)]; r.toast = { bad:false, t:'Scan a piece first, then scan it again.' }; } }
+  },
+  raTab(t){ S.raTab = t; },
+});
+document.addEventListener('input', e => { if (e.target.id !== 'rlManual' || !S.rl) return; S.rl.manual = e.target.value.toUpperCase();
+  render.keep = true; render(); const n = document.getElementById('rlManual'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
 /* ===== /RIDER APP ===== */
 document.addEventListener('click', e => {
   const t = e.target;
