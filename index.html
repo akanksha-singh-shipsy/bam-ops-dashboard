@@ -905,6 +905,7 @@ button.run{width:100%;text-align:left;font:inherit;cursor:pointer;background:#ff
 .am-rcvh{background:#F2F4F7;border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:14px}.am-rcvh span{display:block;font-size:11px;color:#667085}
 .am-f label{display:flex;align-items:center;gap:6px;font-size:12px;color:#344054;margin-bottom:4px}.am-f small{display:block;font-size:11px;color:#667085;margin-top:3px}.am-f .ra-in{padding:10px 12px}
 .am-g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.am-g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.ra-btn:disabled{background:#D0D5DD!important;color:#fff;cursor:not-allowed}
 .am-pre{font-size:11px;background:#F9FAFB;border:1px solid var(--line);border-radius:6px;padding:8px;max-height:260px;overflow:auto;margin:0}
 .ra-scen{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;margin-bottom:10px}
 .ra-bar{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 12px;font-size:12px;color:var(--ink-3)}
@@ -3965,7 +3966,7 @@ function raCounter(key, title, help, kind){
   return '<div class="ra-as pick"><div class="ra-ash"><b>' + title + '</b><span class="ra-mut">' + help + '</span></div>'
     + '<div class="ra-qty2"><button class="m" data-act="raAs" data-arg="' + key + '|-"' + (v ? '' : ' disabled') + '>−</button><span>' + v + '</span><button class="p" data-act="raAs" data-arg="' + key + '|+">+</button></div></div>'; }
 const raPalDel = () => { const sc = raSc(); return sc.type === 'REVERSE' || RA().mode === 'fail' ? 0 : sc.pc.pallet - (sc.rej || 0); };
-function raStep(path, v, title, help){ return '<div class="ra-as pick"><div class="ra-ash"><b>' + title + '</b>' + (help ? '<span class="ra-mut">' + help + '</span>' : '') + '</div><div class="ra-qty2"><button class="m" data-act="amInc" data-arg="' + path + '|-1"' + (v ? '' : ' disabled') + '>−</button><span>' + v + '</span><button class="p" data-act="amInc" data-arg="' + path + '|1">+</button></div></div>'; }
+function raStep(path, v, title, help, full){ return '<div class="ra-as pick"><div class="ra-ash"><b>' + title + '</b>' + (help ? '<span class="ra-mut">' + help + '</span>' : '') + '</div><div class="ra-qty2"><button class="m" data-act="amInc" data-arg="' + path + '|-1"' + (v ? '' : ' disabled') + '>−</button><span>' + v + '</span><button class="p" data-act="amInc" data-arg="' + path + '|1"' + (full ? ' disabled' : '') + '>+</button></div></div>'; }
 function raAsErr(){ const r = RA(), a = r.as, sc = raSc(), e = [], pd = raPalDel(), fail = r.mode === 'fail';
   if (!fail && sc.type !== 'REVERSE' && a.dC + a.dL + a.dP !== pd) e.push('Split the ' + pd + ' delivered pallets into CHEP, Loscam and Plain (now ' + (a.dC + a.dL + a.dP) + ')');
   if (sc.type === 'REVERSE' && !(a.cC + a.cL + a.cP + a.cK)) e.push('This stop has a return (SR): enter what you collected');
@@ -3973,12 +3974,12 @@ function raAsErr(){ const r = RA(), a = r.as, sc = raSc(), e = [], pd = raPalDel
 function raAssets(){ const r = RA(), a = r.as, sc = raSc(), pd = raPalDel(), rev = sc.type === 'REVERSE', fail = r.mode === 'fail', err = raAsErr(), sum = a.dC + a.dL + a.dP;
   const del = rev || fail ? '' : '<div class="ra-grp">Delivered <span class="ra-req">*</span></div>'
     + '<div class="ra-as del"><div class="ra-ash"><b>Pallets delivered</b><span class="ra-mut">' + (sc.rej ? sc.pc.pallet + ' on the SOs − ' + sc.rej + ' rejected' : 'From the PLT pieces delivered') + '</span></div><div class="ra-ro">' + pd + '</div></div>'
-    + (pd ? '<div class="ra-lbl" style="margin:10px 0 6px">Split delivered pallets <span class="ra-req">*</span> <span class="ra-opt-l ' + (sum === pd ? 'ra-g' : 'ra-red') + '">' + sum + ' of ' + pd + '</span></div>' + raStep('ra.as.dC', a.dC, 'CHEP pallets', 'Blue') + raStep('ra.as.dL', a.dL, 'Loscam pallets', 'Red') + raStep('ra.as.dP', a.dP, 'Plain pallets', '') : '')
+    + (pd ? '<div class="ra-lbl" style="margin:10px 0 6px">Split delivered pallets <span class="ra-req">*</span> ' + amSplitLbl(sum, pd) + '</div>' + raStep('ra.as.dC', a.dC, 'CHEP pallets', 'Blue', sum >= pd) + raStep('ra.as.dL', a.dL, 'Loscam pallets', 'Red', sum >= pd) + raStep('ra.as.dP', a.dP, 'Plain pallets', '', sum >= pd) : '')
     + '<div class="ra-as del"><div class="ra-ash"><b>Kegs delivered</b><span class="ra-mut">From the KEG pieces delivered</span></div><div class="ra-ro">' + a.kD + '</div></div>';
   const col = '<div class="ra-grp">Collected ' + (rev ? '<span class="ra-req">* return stop</span>' : '<span class="ra-opt-l">optional</span>') + '</div>'
     + raStep('ra.as.cC', a.cC, 'CHEP pallets collected', 'Empty pallets taken back') + raStep('ra.as.cL', a.cL, 'Loscam pallets collected', '') + raStep('ra.as.cP', a.cP, 'Plain pallets collected', '') + raStep('ra.as.cK', a.cK, 'Kegs collected', 'Empty kegs taken back');
   return raPhone('<div class="ra-card"><div class="ra-rcv">' + esc(sc.rcv) + '</div><div class="ra-mut">' + esc(sc.addr) + ' · ' + sc.rcode + '</div></div>' + (fail ? '<div class="ra-mut">Delivery failed. You can still record empty pallets or kegs you collected.</div>' : '') + del + col
-    + (err.length && r.tried ? '<div class="ra-err">' + err.join('<br>') + '</div>' : ''), 'Asset capture', '<button class="ra-btn grn" data-act="raNext">SAVE ASSET COUNT</button>', sc.so + ' · ' + sc.cust); }
+    + (err.length && r.tried ? '<div class="ra-err">' + err.join('<br>') + '</div>' : ''), 'Asset capture', '<button class="ra-btn grn"' + (fail || rev || sum === pd ? '' : ' disabled') + ' data-act="raNext">SAVE ASSET COUNT</button>', sc.so + ' · ' + sc.cust); }
 function raLedgerRows(){ const r = RA(), a = r.as, sc = raSc(), out = [], ref = 'MEL-LM-061 · ' + sc.so;
   if (a.dC + a.dL + a.dP + a.kD) out.push(amRow(amNow(), 'MEL', sc.rcode, 'LM trip', ref, 'Delivered', a.dC, a.dL, a.dP, a.kD, 'Driver BAMMEL10'));
   if (a.cC + a.cL + a.cP + a.cK) out.push(amRow(amNow(), 'MEL', sc.rcode, 'LM trip', ref, 'Collected', -a.cC, -a.cL, -a.cP, -a.cK, 'Driver BAMMEL10'));
@@ -4199,6 +4200,12 @@ function amHubStock(hub){ const a = AMS(), me = AM_RCV.find(r => r.hub === hub).
   a.rows.filter(r => r.hub === hub && r.rcv !== me).forEach(r => AM_K.forEach(([k]) => b[k] -= r[k])); return b; }
 const amPh = (inner, title, foot, sub) => raPhone(inner, title, foot, sub).replace('class="ra-phone"', 'class="ra-phone ho"').replace('data-act="raBack"', 'data-act="amBack"');
 const amNow = () => '10 Dec ' + new Date().toTimeString().slice(0, 5);
+const AM_SPLIT = ['C','L','P'];
+function amCap(base, o, k, v){ v = Math.max(0, v | 0);
+  const tot = base === 'mm.c' && AM_SPLIT.includes(k) ? o.tot : base === 'ra.as' && ['dC','dL','dP'].includes(k) ? raPalDel() : null;
+  if (tot == null) return v; const others = (base === 'mm.c' ? AM_SPLIT : ['dC','dL','dP']).filter(x => x !== k).reduce((t, x) => t + o[x], 0);
+  return Math.min(v, Math.max(0, tot - others)); }
+function amSplitLbl(sum, tot){ const left = tot - sum; return '<span class="ra-opt-l ' + (left === 0 ? 'ra-g' : 'ra-red') + '">' + (left === 0 ? '✓ ' + sum + ' of ' + tot + ' split' : left > 0 ? sum + ' of ' + tot + ' split · ' + left + ' left' : sum + ' of ' + tot + ' · ' + (-left) + ' too many, lower a type') + '</span>'; }
 function amIn(path, v, label, color, note){ return '<div class="am-f"><label>' + (color ? '<span class="al-dot" style="background:' + color + '"></span>' : '') + label + '</label><input class="ra-in am-num" inputmode="numeric" data-path="' + path + '" value="' + v + '">' + (note ? '<small>' + note + '</small>' : '') + '</div>'; }
 /* counter: path like "mm.c.C" or "ra.as.cK" */
 function amCtr(path, v, min, label, help, tone){
@@ -4231,11 +4238,11 @@ function amConfirm(c){
   return amPh('<div class="al-form">' + amPick('mm.c', c)
     + (c.kind === 'load' ? '<div class="am-brk"><b>From bags</b> BAG035: ' + c.fromBag.tot + ' pallets (' + c.fromBag.C + ' CHEP, ' + c.fromBag.L + ' Loscam, ' + c.fromBag.P + ' plain), ' + c.fromBag.K + ' keg<br><b>Loose</b> PRE00211, PRE00214: ' + c.loose.p + ' pallets, ' + c.loose.k + ' keg · <i>split the loose pallets</i></div>' : '')
     + (c.kind === 'unload' ? '<div class="am-brk">Sent from MEL on MEL_UAT00045: ' + AMS().mm.sent.tot + ' pallets, ' + AMS().mm.sent.K + ' kegs. Enter what you actually received.</div>' : '')
-    + '<div class="ra-lbl" style="margin-top:12px">Pallets ' + (c.kind === 'unload' ? 'received' : 'moving') + ' <span class="ra-req">*</span></div>' + amIn('mm.c.tot', c.tot, '', '', c.kind === 'unload' ? 'Prefilled from what was sent' : 'From the PLT pieces scanned · change if needed')
-    + '<div class="ra-lbl" style="margin-top:12px">Pallet type <span class="ra-req">*</span> <span class="ra-opt-l ' + (sum === c.tot ? 'ra-g' : 'ra-red') + '">' + sum + ' of ' + c.tot + ' split</span></div><div class="am-g3">' + amIn('mm.c.C', c.C, 'CHEP', '#1D4ED8') + amIn('mm.c.L', c.L, 'Loscam', '#D92D20') + amIn('mm.c.P', c.P, 'Plain', '#667085') + '</div>'
-    + '<div class="ra-lbl" style="margin-top:12px">Kegs ' + (c.kind === 'unload' ? 'received' : 'moving') + ' <span class="ra-req">*</span></div>' + amIn('mm.c.K', c.K, '', '', c.kind === 'unload' ? 'Can go down if a keg is missing' : 'From the KEG pieces scanned · can go up, not below ' + c.kMin)
+    + '<div class="ra-lbl" style="margin-top:12px">' + ({ bag:'Pallets in this bag', load:'Pallets on this trip', unload:'Pallets received' })[c.kind] + ' <span class="ra-req">*</span></div>' + amIn('mm.c.tot', c.tot, '', '', c.kind === 'unload' ? 'Prefilled from what was sent' : 'From the PLT pieces scanned · change if needed')
+    + '<div class="ra-lbl" style="margin-top:12px">Pallet type <span class="ra-req">*</span> ' + amSplitLbl(sum, c.tot) + '</div><div class="am-g3">' + amIn('mm.c.C', c.C, 'CHEP', '#1D4ED8') + amIn('mm.c.L', c.L, 'Loscam', '#D92D20') + amIn('mm.c.P', c.P, 'Plain', '#667085') + '</div>'
+    + '<div class="ra-lbl" style="margin-top:12px">' + ({ bag:'Kegs in this bag', load:'Kegs on this trip', unload:'Kegs received' })[c.kind] + ' <span class="ra-req">*</span></div>' + amIn('mm.c.K', c.K, '', '', c.kind === 'unload' ? 'Can go down if a keg is missing' : 'From the KEG pieces scanned · can go up, not below ' + c.kMin)
     + '<div class="ra-mut" style="margin-top:8px">' + lbl[2] + '</div></div>' + (err.length && c.tried ? '<div class="ra-err">' + err.join('<br>') + '</div>' : ''),
-    lbl[0], '<button class="ra-btn grn" data-act="amMmNext">' + lbl[1] + '</button>', c.kind === 'unload' ? 'Sydney DC · Unloader · MEL_UAT00045' : 'Melbourne DC · Loader · ' + (c.kind === 'bag' ? 'BAG035 → SYD' : 'MEL_UAT00045 → SYD')); }
+    lbl[0], '<button class="ra-btn grn"' + (sum === c.tot ? '' : ' disabled') + ' data-act="amMmNext">' + lbl[1] + '</button>', c.kind === 'unload' ? 'Sydney DC · Unloader · MEL_UAT00045' : 'Melbourne DC · Loader · ' + (c.kind === 'bag' ? 'BAG035 → SYD' : 'MEL_UAT00045 → SYD')); }
 function amScanList(title, groups, btn, sub){
   return amPh(groups.map(([h, pcs]) => '<div class="ra-grp">' + h + '</div>' + pcs.map(p => '<div class="rl-old"><span class="rl-od">✓</span><span>' + p[0] + '</span><span class="ra-tag">' + p[2] + ' × ' + p[1] + '</span></div>').join('')).join(''),
     title, '<button class="ra-btn grn" data-act="amMmNext">' + btn + '</button>', sub); }
@@ -4316,7 +4323,7 @@ Object.assign(A, {
   amManNew(){ AMS().man = amManBlank(); },
   amBack(){ const a = AMS(); if (a.tab === 'led') a.led.step = 'home'; else if (a.tab === 'mm') { const o = ['bag','bagC','sealed','trip','tripC','frozen','unload','unloadC','done'], m = a.mm, i = o.indexOf(m.step); if (i > 0 && !['sealed','frozen','done'].includes(m.step)) m.step = o[i - 1]; } },
   amInc(x){ const [path, d] = x.split('|'), ks = path.split('.'), k = ks.pop(), o = amGet(ks.join('.')), c = (AMS().mm.c === o ? o : null);
-    let v = o[k] + +d; if (k === 'K' && o.kMin != null) v = Math.max(o.kMin, v); o[k] = Math.max(0, v); },
+    let v = o[k] + +d; if (k === 'K' && o.kMin != null) v = Math.max(o.kMin, v); o[k] = amCap(ks.join('.'), o, k, v); },
   amROpen(path){ const o = amGet(path); o.rOpen = true; o.rq = ''; },
   amRSet(x){ const [path, code] = x.split('|'), o = amGet(path); o.rcv = code; o.rOpen = false; o.rq = ''; },
   amManSave(){ const a = AMS(), f = a.man; f.tried = true; if (amManErr(f).length) return; const s = f.dir === 'Outgoing' ? -1 : 1;
@@ -4337,7 +4344,7 @@ document.addEventListener('input', e => { const id = e.target.id; if (!['amRq','
   if (id === 'amRq') { const o = amGet(e.target.dataset.path); o.rq = e.target.value; o.rOpen = true; } else if (id === 'amLq') S.am.led.q = e.target.value; else S.am.man.note = e.target.value;
   render.keep = true; render(); const n = document.getElementById(id); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
 document.addEventListener('input', e => { if (!e.target.classList || !e.target.classList.contains('am-num') || !S.am) return; const path = e.target.dataset.path, ks = path.split('.'), k = ks.pop();
-  amGet(ks.join('.'))[k] = parseInt(e.target.value.replace(/\D/g, '') || '0', 10); render.keep = true; render(); const n = document.querySelector('.am-num[data-path="' + path + '"]'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
+  const o = amGet(ks.join('.')); o[k] = amCap(ks.join('.'), o, k, parseInt(e.target.value.replace(/\D/g, '') || '0', 10)); render.keep = true; render(); const n = document.querySelector('.am-num[data-path="' + path + '"]'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
 document.addEventListener('change', e => { const id = e.target.id; if (!['amDir','amReason'].includes(id) || !S.am) return;
   S.am.man[id === 'amDir' ? 'dir' : 'reason'] = e.target.value; render.keep = true; render(); });
 
