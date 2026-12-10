@@ -903,6 +903,8 @@ button.run{width:100%;text-align:left;font:inherit;cursor:pointer;background:#ff
 .am-ln{border:1px solid #EAECF0;border-left:4px solid;border-radius:8px;padding:8px 10px;margin-top:8px}.am-lh{display:flex;justify-content:space-between;align-items:center}
 .am-nums{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:#475467}.am-nums b{color:#101828}
 .am-rcvh{background:#F2F4F7;border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:14px}.am-rcvh span{display:block;font-size:11px;color:#667085}
+.am-f label{display:flex;align-items:center;gap:6px;font-size:12px;color:#344054;margin-bottom:4px}.am-f small{display:block;font-size:11px;color:#667085;margin-top:3px}.am-f .ra-in{padding:10px 12px}
+.am-g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.am-g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
 .am-pre{font-size:11px;background:#F9FAFB;border:1px solid var(--line);border-radius:6px;padding:8px;max-height:260px;overflow:auto;margin:0}
 .ra-scen{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;margin-bottom:10px}
 .ra-bar{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 12px;font-size:12px;color:var(--ink-3)}
@@ -3963,6 +3965,7 @@ function raCounter(key, title, help, kind){
   return '<div class="ra-as pick"><div class="ra-ash"><b>' + title + '</b><span class="ra-mut">' + help + '</span></div>'
     + '<div class="ra-qty2"><button class="m" data-act="raAs" data-arg="' + key + '|-"' + (v ? '' : ' disabled') + '>−</button><span>' + v + '</span><button class="p" data-act="raAs" data-arg="' + key + '|+">+</button></div></div>'; }
 const raPalDel = () => { const sc = raSc(); return sc.type === 'REVERSE' || RA().mode === 'fail' ? 0 : sc.pc.pallet - (sc.rej || 0); };
+function raStep(path, v, title, help){ return '<div class="ra-as pick"><div class="ra-ash"><b>' + title + '</b>' + (help ? '<span class="ra-mut">' + help + '</span>' : '') + '</div><div class="ra-qty2"><button class="m" data-act="amInc" data-arg="' + path + '|-1"' + (v ? '' : ' disabled') + '>−</button><span>' + v + '</span><button class="p" data-act="amInc" data-arg="' + path + '|1">+</button></div></div>'; }
 function raAsErr(){ const r = RA(), a = r.as, sc = raSc(), e = [], pd = raPalDel(), fail = r.mode === 'fail';
   if (!fail && sc.type !== 'REVERSE' && a.dC + a.dL + a.dP !== pd) e.push('Split the ' + pd + ' delivered pallets into CHEP, Loscam and Plain (now ' + (a.dC + a.dL + a.dP) + ')');
   if (sc.type === 'REVERSE' && !(a.cC + a.cL + a.cP + a.cK)) e.push('This stop has a return (SR): enter what you collected');
@@ -3970,11 +3973,11 @@ function raAsErr(){ const r = RA(), a = r.as, sc = raSc(), e = [], pd = raPalDel
 function raAssets(){ const r = RA(), a = r.as, sc = raSc(), pd = raPalDel(), rev = sc.type === 'REVERSE', fail = r.mode === 'fail', err = raAsErr(), sum = a.dC + a.dL + a.dP;
   const del = rev || fail ? '' : '<div class="ra-grp">Delivered <span class="ra-req">*</span></div>'
     + '<div class="ra-as del"><div class="ra-ash"><b>Pallets delivered</b><span class="ra-mut">' + (sc.rej ? sc.pc.pallet + ' on the SOs − ' + sc.rej + ' rejected' : 'From the PLT pieces delivered') + '</span></div><div class="ra-ro">' + pd + '</div></div>'
-    + (pd ? '<div class="am-split' + (sum === pd ? ' ok' : '') + '">' + amCtr('ra.as.dC', a.dC, 0, 'CHEP', '', 'b') + amCtr('ra.as.dL', a.dL, 0, 'Loscam', '', 'r') + amCtr('ra.as.dP', a.dP, 0, 'Plain', '', 'g') + '<div class="am-sum">' + sum + ' of ' + pd + ' split</div></div>' : '')
+    + (pd ? '<div class="ra-lbl" style="margin:10px 0 6px">Split delivered pallets <span class="ra-req">*</span> <span class="ra-opt-l ' + (sum === pd ? 'ra-g' : 'ra-red') + '">' + sum + ' of ' + pd + '</span></div>' + raStep('ra.as.dC', a.dC, 'CHEP pallets', 'Blue') + raStep('ra.as.dL', a.dL, 'Loscam pallets', 'Red') + raStep('ra.as.dP', a.dP, 'Plain pallets', '') : '')
     + '<div class="ra-as del"><div class="ra-ash"><b>Kegs delivered</b><span class="ra-mut">From the KEG pieces delivered</span></div><div class="ra-ro">' + a.kD + '</div></div>';
   const col = '<div class="ra-grp">Collected ' + (rev ? '<span class="ra-req">* return stop</span>' : '<span class="ra-opt-l">optional</span>') + '</div>'
-    + amCtr('ra.as.cC', a.cC, 0, 'CHEP', '', 'b') + amCtr('ra.as.cL', a.cL, 0, 'Loscam', '', 'r') + amCtr('ra.as.cP', a.cP, 0, 'Plain', '', 'g') + amCtr('ra.as.cK', a.cK, 0, 'Kegs', '', '');
-  return raPhone('<div class="am-rcvh">🏪 <b>' + esc(sc.rcv) + '</b><span>' + sc.rcode + ' · address book</span></div>' + (fail ? '<div class="ra-mut">Delivery failed. You can still record empty pallets or kegs you collected.</div>' : '') + del + col
+    + raStep('ra.as.cC', a.cC, 'CHEP pallets collected', 'Empty pallets taken back') + raStep('ra.as.cL', a.cL, 'Loscam pallets collected', '') + raStep('ra.as.cP', a.cP, 'Plain pallets collected', '') + raStep('ra.as.cK', a.cK, 'Kegs collected', 'Empty kegs taken back');
+  return raPhone('<div class="ra-card"><div class="ra-rcv">' + esc(sc.rcv) + '</div><div class="ra-mut">' + esc(sc.addr) + ' · ' + sc.rcode + '</div></div>' + (fail ? '<div class="ra-mut">Delivery failed. You can still record empty pallets or kegs you collected.</div>' : '') + del + col
     + (err.length && r.tried ? '<div class="ra-err">' + err.join('<br>') + '</div>' : ''), 'Asset capture', '<button class="ra-btn grn" data-act="raNext">SAVE ASSET COUNT</button>', sc.so + ' · ' + sc.cust); }
 function raLedgerRows(){ const r = RA(), a = r.as, sc = raSc(), out = [], ref = 'MEL-LM-061 · ' + sc.so;
   if (a.dC + a.dL + a.dP + a.kD) out.push(amRow(amNow(), 'MEL', sc.rcode, 'LM trip', ref, 'Delivered', a.dC, a.dL, a.dP, a.kD, 'Driver BAMMEL10'));
@@ -4196,6 +4199,7 @@ function amHubStock(hub){ const a = AMS(), me = AM_RCV.find(r => r.hub === hub).
   a.rows.filter(r => r.hub === hub && r.rcv !== me).forEach(r => AM_K.forEach(([k]) => b[k] -= r[k])); return b; }
 const amPh = (inner, title, foot, sub) => raPhone(inner, title, foot, sub).replace('class="ra-phone"', 'class="ra-phone ho"').replace('data-act="raBack"', 'data-act="amBack"');
 const amNow = () => '10 Dec ' + new Date().toTimeString().slice(0, 5);
+function amIn(path, v, label, color, note){ return '<div class="am-f"><label>' + (color ? '<span class="al-dot" style="background:' + color + '"></span>' : '') + label + '</label><input class="ra-in am-num" inputmode="numeric" data-path="' + path + '" value="' + v + '">' + (note ? '<small>' + note + '</small>' : '') + '</div>'; }
 /* counter: path like "mm.c.C" or "ra.as.cK" */
 function amCtr(path, v, min, label, help, tone){
   return '<div class="am-ctr ' + (tone || '') + '"><div><b>' + label + '</b>' + (help ? '<span>' + help + '</span>' : '') + '</div><div class="ra-qty2"><button class="m" data-act="amInc" data-arg="' + path + '|-1"' + (v > (min || 0) ? '' : ' disabled') + '>−</button><span>' + v + '</span><button class="p" data-act="amInc" data-arg="' + path + '|1">+</button></div></div>'; }
@@ -4218,20 +4222,19 @@ function amConfirmInit(kind){ const m = AMS().mm;
   if (kind === 'load') { const b = m.bag, lp = amCnt(AM_LOOSE,'PLT'), lk = amCnt(AM_LOOSE,'KEG');
     return { kind, rcv:'HUB-SYD', rq:'', tot:b.tot + lp, C:b.C, L:b.L, P:b.P, K:b.K + lk, kMin:b.K + lk, fromBag:b, loose:{ p:lp, k:lk } }; }
   const s = m.sent; return { kind:'unload', rcv:'HUB-SYD', rq:'', tot:s.tot, C:s.C, L:s.L, P:s.P, K:s.K, kMin:0 }; }
-function amCErr(c){ const e = []; if (!c.rcv) e.push('Select the receiver'); if (c.C + c.L + c.P !== c.tot) e.push('CHEP + Loscam + Plain must add up to ' + c.tot + ' pallets (now ' + (c.C + c.L + c.P) + ')'); return e; }
+function amCErr(c){ const e = []; if (!c.rcv) e.push('Select the receiver'); if (c.K < (c.kMin || 0)) e.push('Kegs can’t be below the ' + c.kMin + ' scanned'); if (c.C + c.L + c.P !== c.tot) e.push('CHEP + Loscam + Plain must add up to ' + c.tot + ' pallets (now ' + (c.C + c.L + c.P) + ')'); return e; }
 function amConfirm(c){
   const lbl = { bag:['Confirm assets in this bag','NEXT · SEAL BAG','Saved on the bag only. No ledger row: the trip records it.'],
     load:['Confirm assets on this trip','NEXT · FREEZE TRIP','On Freeze trip, Shipsy writes one Sent row and saves the counts on the trip for the manifest.'],
     unload:['Confirm assets received','FINISH UNLOADING','On Finish Unloading, Shipsy writes one Received row.'] }[c.kind];
   const err = amCErr(c), sum = c.C + c.L + c.P;
-  return amPh(amPick('mm.c', c)
+  return amPh('<div class="al-form">' + amPick('mm.c', c)
     + (c.kind === 'load' ? '<div class="am-brk"><b>From bags</b> BAG035: ' + c.fromBag.tot + ' pallets (' + c.fromBag.C + ' CHEP, ' + c.fromBag.L + ' Loscam, ' + c.fromBag.P + ' plain), ' + c.fromBag.K + ' keg<br><b>Loose</b> PRE00211, PRE00214: ' + c.loose.p + ' pallets, ' + c.loose.k + ' keg · <i>split the loose pallets</i></div>' : '')
     + (c.kind === 'unload' ? '<div class="am-brk">Sent from MEL on MEL_UAT00045: ' + AMS().mm.sent.tot + ' pallets, ' + AMS().mm.sent.K + ' kegs. Enter what you actually received.</div>' : '')
-    + '<div class="ra-grp">Pallets</div>' + amCtr('mm.c.tot', c.tot, 0, 'Pallets ' + (c.kind === 'unload' ? 'received' : 'moving'), c.kind === 'unload' ? 'Prefilled from what was sent' : 'From the PLT pieces scanned · change if needed')
-    + '<div class="am-split' + (sum === c.tot ? ' ok' : '') + '">' + amCtr('mm.c.C', c.C, 0, 'CHEP', 'blue', 'b') + amCtr('mm.c.L', c.L, 0, 'Loscam', 'red', 'r') + amCtr('mm.c.P', c.P, 0, 'Plain', '', 'g')
-    + '<div class="am-sum">' + sum + ' of ' + c.tot + ' split</div></div>'
-    + '<div class="ra-grp">Kegs</div>' + amCtr('mm.c.K', c.K, c.kMin, 'Kegs ' + (c.kind === 'unload' ? 'received' : 'moving'), c.kind === 'unload' ? 'Can go down if a keg is missing' : 'From the KEG pieces scanned · can go up, not below ' + c.kMin)
-    + '<div class="ra-mut" style="margin-top:8px">' + lbl[2] + '</div>' + (err.length && c.tried ? '<div class="ra-err">' + err.join('<br>') + '</div>' : ''),
+    + '<div class="ra-lbl" style="margin-top:12px">Pallets ' + (c.kind === 'unload' ? 'received' : 'moving') + ' <span class="ra-req">*</span></div>' + amIn('mm.c.tot', c.tot, '', '', c.kind === 'unload' ? 'Prefilled from what was sent' : 'From the PLT pieces scanned · change if needed')
+    + '<div class="ra-lbl" style="margin-top:12px">Pallet type <span class="ra-req">*</span> <span class="ra-opt-l ' + (sum === c.tot ? 'ra-g' : 'ra-red') + '">' + sum + ' of ' + c.tot + ' split</span></div><div class="am-g3">' + amIn('mm.c.C', c.C, 'CHEP', '#1D4ED8') + amIn('mm.c.L', c.L, 'Loscam', '#D92D20') + amIn('mm.c.P', c.P, 'Plain', '#667085') + '</div>'
+    + '<div class="ra-lbl" style="margin-top:12px">Kegs ' + (c.kind === 'unload' ? 'received' : 'moving') + ' <span class="ra-req">*</span></div>' + amIn('mm.c.K', c.K, '', '', c.kind === 'unload' ? 'Can go down if a keg is missing' : 'From the KEG pieces scanned · can go up, not below ' + c.kMin)
+    + '<div class="ra-mut" style="margin-top:8px">' + lbl[2] + '</div></div>' + (err.length && c.tried ? '<div class="ra-err">' + err.join('<br>') + '</div>' : ''),
     lbl[0], '<button class="ra-btn grn" data-act="amMmNext">' + lbl[1] + '</button>', c.kind === 'unload' ? 'Sydney DC · Unloader · MEL_UAT00045' : 'Melbourne DC · Loader · ' + (c.kind === 'bag' ? 'BAG035 → SYD' : 'MEL_UAT00045 → SYD')); }
 function amScanList(title, groups, btn, sub){
   return amPh(groups.map(([h, pcs]) => '<div class="ra-grp">' + h + '</div>' + pcs.map(p => '<div class="rl-old"><span class="rl-od">✓</span><span>' + p[0] + '</span><span class="ra-tag">' + p[2] + ' × ' + p[1] + '</span></div>').join('')).join(''),
@@ -4256,14 +4259,23 @@ function amMmSide(){ const m = AMS().mm, ex = { trip:'MEL_UAT00045', asset_count
 /* ---------- ledger + manual entry ---------- */
 function amRowsFor(hub){ return AMS().rows.filter(r => r.hub === hub); }
 function amChips(b){ return '<div class="am-chips">' + AM_K.map(([k, l, c]) => '<span style="color:' + c + '"><b>' + amN(b[k]) + '</b> ' + l + '</span>').join('') + '</div>'; }
-function amLedHome(){ const a = AMS(), L = a.led, q = (L.q || '').toLowerCase(), rows = amRowsFor(a.at), st = amHubStock(a.at);
-  const rc = [...new Set(rows.map(r => r.rcv))].filter(c => !q || amR(c).n.toLowerCase().includes(q));
-  return amPh('<div class="am-stock"><div class="ra-mut" style="margin:0 0 4px">Melbourne DC stock (worked out)</div>' + amChips(st) + '</div>'
-    + '<input id="amLq" class="ra-in" placeholder="Search receiver" value="' + esc(L.q || '') + '" style="margin:10px 0">'
-    + rc.map(c => { const r = amR(c), b = r.hub === a.at ? st : amBal(c, rows), sent = rows.filter(x => x.rcv === c && x.type === 'Sent');
-      return '<button class="al-ln2" style="border-left-color:' + (r.hub ? '#7A5AF8' : '#1D4ED8') + '" data-act="amLedOpen" data-arg="' + c + '"><div style="flex:1"><b>' + esc(r.n) + '</b>' + (r.hub ? ' <span class="ra-tag">hub</span>' : '') + amChips(b)
-        + (sent.length ? '<div class="ra-mut">+ ' + sent.reduce((x, s) => x + amPal(s), 0) + ' pallets sent on MM trips (not counted here)</div>' : '') + '</div><span>›</span></button>'; }).join(''),
-    'Asset ledger', '<button class="ra-btn grn" data-act="amTab" data-arg="man">+ MANUAL ENTRY</button>', 'Melbourne DC · rows recorded by this hub'); }
+const AM_CHIPS = [['ALL','All'],['LM','Delivery'],['MM','Middle mile'],['MAN','Manual']];
+const amSrcK = r => r.src === 'LM trip' ? 'LM' : r.src === 'MM trip' ? 'MM' : 'MAN';
+const amVals = r => AM_K.filter(([k]) => r[k]).map(([k, l, c]) => '<span style="color:' + c + '">' + amN(r[k]) + ' ' + l + '</span>').join(' ');
+function amLedHome(){ const a = AMS(), L = a.led, q = (L.q || '').toLowerCase(), st = amHubStock(a.at), by = L.by || 'date', fl = L.f || 'ALL';
+  const rows = amRowsFor(a.at).filter(r => (fl === 'ALL' || amSrcK(r) === fl) && (!q || (amR(r.rcv).n + ' ' + r.ref).toLowerCase().includes(q)));
+  const top = '<div class="al-bal">' + AM_K.map(([k, l, c]) => '<div><span class="al-dot" style="background:' + c + '"></span><b>' + st[k] + '</b><span>' + l + '</span></div>').join('') + '</div>'
+    + '<div class="al-srch"><input id="amLq" class="ra-in" placeholder="Search receiver, SO or trip" value="' + esc(L.q || '') + '"><button class="al-cal" aria-label="Date filter">📅</button></div>'
+    + '<div class="al-seg" style="margin-top:10px"><button class="' + (by === 'date' ? 'on' : '') + '" data-act="amBy" data-arg="date">By date</button><button class="' + (by === 'rcv' ? 'on' : '') + '" data-act="amBy" data-arg="rcv">By receiver</button></div>'
+    + '<div class="al-chips">' + AM_CHIPS.map(([k, l]) => '<button class="' + (fl === k ? 'on' : '') + '" data-act="amF" data-arg="' + k + '">' + l + '</button>').join('') + '</div>';
+  let body;
+  if (by === 'rcv') body = '<div class="al-lh"><b>Receivers</b><span class="ra-mut">balance per type</span></div>' + [...new Set(rows.map(r => r.rcv))].map(c => { const r = amR(c), b = r.hub === a.at ? st : amBal(c, amRowsFor(a.at)), pal = b.C + b.L + b.P;
+      return '<button class="al-ln2" style="border-left-color:' + (r.hub ? '#7A5AF8' : '#1D4ED8') + '" data-act="amLedOpen" data-arg="' + c + '"><div><span class="al-tag" style="color:' + (r.hub ? '#7A5AF8' : '#1D4ED8') + ';background:' + (r.hub ? '#7A5AF814' : '#1D4ED814') + '">' + (r.hub ? 'Hub' : 'Receiver') + '</span> <b>' + esc(r.n) + '</b><div class="ra-mut" style="margin:2px 0 0">' + amVals(b) + '</div></div><span class="al-q ' + (pal < 0 ? 'neg' : 'pos') + '">' + amN(pal) + '<small>pallets</small></span></button>'; }).join('');
+  else { const days = {}; rows.slice().reverse().forEach(r => (days[r.d.slice(0, 6)] = days[r.d.slice(0, 6)] || []).push(r));
+    body = '<div class="al-lh"><b>Ledger</b><span class="ra-mut">Melbourne DC · all asset types</span></div>' + Object.entries(days).map(([d, ls]) => { const pin = ls.reduce((x, r) => x + Math.max(0, amPal(r)), 0), pout = ls.reduce((x, r) => x + Math.min(0, amPal(r)), 0);
+      return '<div class="al-day"><b>' + d + '</b><span><i class="ra-g">+' + pin + '</i> | <i class="ra-red">' + pout + '</i></span></div>' + ls.map(r => { const c = AM_TYPE[r.type], pal = amPal(r);
+        return '<button class="al-ln2" style="border-left-color:' + c + (r.type === 'Sent' ? ';opacity:.7' : '') + '" data-act="amLedOpen" data-arg="' + r.rcv + '"><div><span class="al-tag" style="color:' + c + ';background:' + c + '14">' + r.type + '</span> <b>' + esc(amR(r.rcv).n) + '</b><div class="ra-mut" style="margin:2px 0 0">' + esc(r.ref) + ' · ' + amVals(r) + '</div></div><span class="al-q ' + (pal < 0 ? 'neg' : 'pos') + '">' + amN(pal) + (r.K ? '<small>' + amN(r.K) + ' kegs</small>' : '<small>pallets</small>') + '</span></button>'; }).join(''); }).join(''); }
+  return amPh(top + (rows.length ? body : '<div class="ra-empty">No rows</div>'), 'Asset ledger', '<button class="ra-btn grn" data-act="amTab" data-arg="man">+ MANUAL ENTRY</button>', 'Melbourne DC · rows recorded by this hub'); }
 function amLedRcv(){ const a = AMS(), c = a.led.sel, r = amR(c), rows = amRowsFor(a.at).filter(x => x.rcv === c).slice().reverse();
   return amPh('<div class="ra-rcv">' + esc(r.n) + '</div><div class="ra-mut">' + r.code + '</div>' + amChips(amBal(c, amRowsFor(a.at)))
     + rows.map(x => '<div class="am-ln" style="border-left-color:' + AM_TYPE[x.type] + '"><div class="am-lh"><span class="al-tag" style="color:' + AM_TYPE[x.type] + ';background:' + AM_TYPE[x.type] + '14">' + x.type + '</span><span class="ra-mut" style="margin:0">' + x.d + '</span></div>'
@@ -4274,14 +4286,14 @@ function amManErr(f){ const e = []; if (!f.dir) e.push('Select Incoming or Outgo
 function amMan(){ const f = AMS().man;
   if (f.saved) { const x = f.saved; return amPh('<div class="ra-okc">✓</div><div class="ra-rcv" style="text-align:center">Entry saved</div><div class="ra-row"><span>Receiver</span><b>' + esc(amR(x.rcv).n) + '</b></div><div class="ra-row"><span>Type</span><b>' + x.type + '</b></div><div class="am-nums" style="margin-top:8px"><span>Pallets <b>' + amN(amPal(x)) + '</b></span>' + AM_K.map(([k, l]) => '<span>' + l + ' <b>' + amN(x[k]) + '</b></span>').join('') + '</div>', 'Manual entry', '<button class="ra-btn grn" data-act="amManNew">NEW ENTRY</button><button class="ra-btn blu" data-act="amTab" data-arg="led">VIEW LEDGER</button>'); }
   const err = amManErr(f), sel = (id, ph, opts, v) => '<select id="' + id + '" class="ra-in"><option value="">' + ph + '</option>' + opts.map(o => '<option' + (v === o ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
-  return amPh('<div class="ra-lbl">Select action <span class="ra-req">*</span></div>' + sel('amDir', 'Incoming or Outgoing', ['Incoming','Outgoing'], f.dir)
+  return amPh('<div class="al-form"><div class="ra-lbl">Select Action <span class="ra-req">*</span></div>' + sel('amDir', 'Incoming or Outgoing', ['Incoming','Outgoing'], f.dir)
     + '<div class="ra-mut" style="margin:4px 0 12px">' + (f.dir === 'Outgoing' ? 'Outgoing = − on the receiver' : f.dir === 'Incoming' ? 'Incoming = + on the receiver' : 'Incoming adds (+), Outgoing removes (−)') + '</div>'
     + amPick('man', f)
-    + '<div class="ra-grp">Counts</div>' + amCtr('man.C', f.C, 0, 'CHEP', '', 'b') + amCtr('man.L', f.L, 0, 'Loscam', '', 'r') + amCtr('man.P', f.P, 0, 'Plain', '', 'g') + amCtr('man.K', f.K, 0, 'Kegs', '', '')
+    + '<div class="ra-lbl" style="margin-top:12px">Enter Quantity <span class="ra-req">*</span> <span class="ra-opt-l">at least one</span></div><div class="am-g2">' + amIn('man.C', f.C, 'CHEP', '#1D4ED8') + amIn('man.L', f.L, 'Loscam', '#D92D20') + amIn('man.P', f.P, 'Plain', '#667085') + amIn('man.K', f.K, 'Kegs', '#B54708') + '</div>'
     + '<div class="ra-lbl" style="margin-top:10px">Reason <span class="ra-req">*</span></div>' + sel('amReason', 'Select reason', AM_REASONS, f.reason)
-    + '<div class="ra-lbl" style="margin-top:10px">Comment <span class="ra-req">*</span></div><input id="amNote" class="ra-in" placeholder="e.g. Weekly stocktake, bay 4" value="' + esc(f.note) + '">'
+    + '<div class="ra-lbl" style="margin-top:10px">Comments <span class="ra-req">*</span></div><input id="amNote" class="ra-in" placeholder="Write a comment" value="' + esc(f.note) + '"></div>'
     + (err.length && f.tried ? '<div class="ra-err">' + err.join('<br>') + '</div>' : ''),
-    'Manual entry', '<button class="ra-btn grn" data-act="amManSave">SAVE ENTRY</button>', 'Melbourne DC · Scott (hub manager)'); }
+    'Manual Entry', '<button class="ra-btn grn" data-act="amManSave">SAVE ENTRY</button>', 'Melbourne DC · Scott (hub manager)'); }
 function amTable(){ const a = AMS(), rows = (a.led.all ? a.rows : amRowsFor(a.at)).slice().reverse();
   return '<div class="ra-pan"><h4>Ledger table (one row per transaction) <button class="btn sm" style="float:right" data-act="amAll">' + (a.led.all ? 'Show Melbourne DC only' : 'Show all hubs (TM / report view)') + '</button></h4><div class="tscroll"><table class="ra-t"><thead><tr><th>Date</th><th>Hub</th><th>Receiver</th><th>Source</th><th>Type</th><th class="num">Pallets</th><th class="num">CHEP</th><th class="num">Loscam</th><th class="num">Plain</th><th class="num">Kegs</th></tr></thead><tbody>'
     + rows.map(r => '<tr' + (r.type === 'Sent' ? ' style="color:#98A2B3"' : '') + '><td class="nw">' + r.d + '</td><td>' + r.hub + '</td><td>' + esc(amR(r.rcv).n) + '</td><td>' + r.src + '<div class="muted small">' + esc(r.ref) + '</div></td><td><span class="al-tag" style="color:' + AM_TYPE[r.type] + ';background:' + AM_TYPE[r.type] + '14">' + r.type + '</span></td><td class="num"><b>' + amN(amPal(r)) + '</b></td>' + AM_K.map(([k]) => '<td class="num">' + amN(r[k]) + '</td>').join('') + '</tr>').join('')
@@ -4296,6 +4308,8 @@ function pageAl(){ const a = AMS(), t = a.tab;
     + '<div class="ra-wrap"><div>' + phone + '</div><div class="ra-side">' + side + '</div></div>'; }
 Object.assign(A, {
   amTab(k){ const a = AMS(); a.tab = k; if (k === 'led') a.led.step = 'home'; if (k === 'man' && a.man.saved) a.man = amManBlank(); },
+  amBy(k){ AMS().led.by = k; },
+  amF(k){ AMS().led.f = k; },
   amAll(){ AMS().led.all = !AMS().led.all; },
   amLedOpen(c){ const L = AMS().led; L.sel = c; L.step = 'rcv'; },
   amManFor(c){ const a = AMS(); a.man = Object.assign(amManBlank(), { rcv:c }); a.tab = 'man'; },
@@ -4322,6 +4336,8 @@ Object.assign(A, {
 document.addEventListener('input', e => { const id = e.target.id; if (!['amRq','amLq','amNote'].includes(id) || !S.am) return;
   if (id === 'amRq') { const o = amGet(e.target.dataset.path); o.rq = e.target.value; o.rOpen = true; } else if (id === 'amLq') S.am.led.q = e.target.value; else S.am.man.note = e.target.value;
   render.keep = true; render(); const n = document.getElementById(id); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
+document.addEventListener('input', e => { if (!e.target.classList || !e.target.classList.contains('am-num') || !S.am) return; const path = e.target.dataset.path, ks = path.split('.'), k = ks.pop();
+  amGet(ks.join('.'))[k] = parseInt(e.target.value.replace(/\D/g, '') || '0', 10); render.keep = true; render(); const n = document.querySelector('.am-num[data-path="' + path + '"]'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
 document.addEventListener('change', e => { const id = e.target.id; if (!['amDir','amReason'].includes(id) || !S.am) return;
   S.am.man[id === 'amDir' ? 'dir' : 'reason'] = e.target.value; render.keep = true; render(); });
 
