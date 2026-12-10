@@ -895,6 +895,15 @@ button.run{width:100%;text-align:left;font:inherit;cursor:pointer;background:#ff
 /* /FIN:CSS */
 .cfhub{font-style:normal;font-size:10.5px;background:var(--blue-50,#e8f0fe);color:var(--blue,#1a56db);border-radius:4px;padding:1px 6px;margin-left:6px}.modal:has(.cfwrap){max-width:980px;width:94vw}.cfsteps{display:flex;gap:6px;margin-bottom:16px}.cfsteps>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:var(--ink-3);position:relative}.cfsteps i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#e5e7eb;font-style:normal;font-weight:700;font-size:12px;color:var(--ink-2)}.cfsteps .cur i{background:var(--brand);color:#fff}.cfsteps .done i{background:#dcfce7;color:#15803d}.cfsteps .cur span{color:var(--ink-1);font-weight:600}.cfsec{margin-bottom:14px}.cfsec h4{font-size:13.5px;margin:0 0 10px}.cfg{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}.cfg3{display:grid;grid-template-columns:2fr 2fr 1fr;gap:10px}.cfpc{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}.cfcur{background:var(--surface-2,#f6f7f9);border-radius:8px;padding:10px 12px}.cfbook{display:flex;flex-direction:column;gap:6px;max-height:320px;overflow:auto}.cfab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 12px;cursor:pointer;font:inherit}.cfab.on{border-color:var(--brand);background:var(--brand-soft)}.cfab span{font-size:12px;color:var(--ink-3)}.cfsum{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}.cfsum span{display:block;font-size:11.5px;color:var(--ink-3)}
 /* Rider app · Extra services */
+.am-ctr{display:flex;align-items:center;gap:8px;border:1px solid #EAECF0;border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:14px}.am-ctr>div:first-child{flex:1}.am-ctr span{display:block;font-size:11px;color:#667085}
+.am-ctr.b{border-left:4px solid #1D4ED8}.am-ctr.r{border-left:4px solid #D92D20}.am-ctr.g{border-left:4px solid #98A2B3}.am-ctr .ra-qty2 span{color:#101828;font-size:18px;display:inline-block}
+.am-split{border:1px dashed #FDB022;border-radius:8px;padding:6px;margin:4px 0 8px;background:#FFFCF5}.am-split.ok{border-color:#12B76A;background:#F6FEF9}.am-sum{text-align:right;font-size:12px;font-weight:600;color:#B54708}.am-split.ok .am-sum{color:#027A48}
+.am-brk{background:#EFF4FF;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.5;margin:10px 0}
+.am-chips{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;margin-top:4px}.am-stock{background:#F9FAFB;border-radius:8px;padding:8px 10px}
+.am-ln{border:1px solid #EAECF0;border-left:4px solid;border-radius:8px;padding:8px 10px;margin-top:8px}.am-lh{display:flex;justify-content:space-between;align-items:center}
+.am-nums{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:#475467}.am-nums b{color:#101828}
+.am-rcvh{background:#F2F4F7;border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:14px}.am-rcvh span{display:block;font-size:11px;color:#667085}
+.am-pre{font-size:11px;background:#F9FAFB;border:1px solid var(--line);border-radius:6px;padding:8px;max-height:260px;overflow:auto;margin:0}
 .ra-scen{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:10px 12px;margin-bottom:10px}
 .ra-bar{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 12px;font-size:12px;color:var(--ink-3)}
 .ra-st{padding:3px 6px;border-radius:6px}.ra-st i{font-style:normal;margin-right:6px;color:var(--ink-4)}
@@ -3917,23 +3926,24 @@ const RA_MASTER = [
   { code:'FORKLIFT_HIRE', name:'Forklift hire', types:['FORWARD'], rider:true, active:false },
 ];
 const RA_SCEN = {
-  direct:{ l:'Bottle shop (cartons + 1 pallet)', so:'PRE00147', cust:'BAM WINES DIRECT', rcv:'Toorak Cellars', addr:'18 Beatty Ave, Armadale VIC 3143', type:'FORWARD', pc:{ carton:4, pallet:1, keg:0 }, coles:false },
-  coles:{ l:'Coles store', so:'PRE00151', cust:'BAM RETAIL', rcv:'Coles Prahran', addr:'420 Malvern Rd, Prahran VIC 3181', type:'FORWARD', pc:{ carton:6, pallet:2, keg:0 }, coles:true, storeOnFile:'0472' },
-  pub:{ l:'Pub (kegs)', so:'PRE00153', cust:'BAM WINES DIRECT', rcv:'Prahran Wine Bar', addr:'95 Chapel St, Windsor VIC 3181', type:'FORWARD', pc:{ carton:6, pallet:0, keg:3 }, coles:false },
-  sr:{ l:'Return pickup (SR, empty kegs)', so:'PRE00160', cust:'BAM WINES DIRECT', rcv:'Fitzroy Taphouse', addr:'14 Gertrude St, Fitzroy VIC 3065', type:'REVERSE', pc:{ carton:0, pallet:0, keg:2 }, coles:false },
+  group:{ l:'Group delivery (5 SOs, 1 pallet rejected)', so:'PRE00171 +4', cust:'BAM WINES DIRECT', rcv:'Camden Hotel Caulfield', rcode:'RCV-10655', addr:'414 Hawthorn Rd, Caulfield VIC 3162', type:'FORWARD', pc:{ carton:5, pallet:10, keg:0 }, rej:1, coles:false },
+  direct:{ l:'Bottle shop (cartons + 1 pallet)', so:'PRE00147', cust:'BAM WINES DIRECT', rcv:'Toorak Cellars', rcode:'RCV-10231', addr:'18 Beatty Ave, Armadale VIC 3143', type:'FORWARD', pc:{ carton:4, pallet:1, keg:0 }, coles:false },
+  coles:{ l:'Coles store', so:'PRE00151', cust:'BAM RETAIL', rcv:'Coles Prahran', rcode:'RCV-10442', addr:'420 Malvern Rd, Prahran VIC 3181', type:'FORWARD', pc:{ carton:6, pallet:2, keg:0 }, coles:true, storeOnFile:'0472' },
+  pub:{ l:'Pub (kegs)', so:'PRE00153', cust:'BAM WINES DIRECT', rcv:'Prahran Wine Bar', rcode:'RCV-10519', addr:'95 Chapel St, Windsor VIC 3181', type:'FORWARD', pc:{ carton:6, pallet:0, keg:3 }, coles:false },
+  sr:{ l:'Return pickup (SR, empty kegs)', so:'PRE00160', cust:'BAM WINES DIRECT', rcv:'Fitzroy Taphouse', rcode:'RCV-10601', addr:'14 Gertrude St, Fitzroy VIC 3065', type:'REVERSE', pc:{ carton:0, pallet:0, keg:2 }, coles:false },
 };
 const RA_STORE_RX = /^\d{4}$/; /* demo: 4 digits; the real rule is a regex in the step config */
 function raInit(scen){
   const k = scen || 'direct', sc = RA_SCEN[k], rev = sc.type === 'REVERSE';
   return { scen:k, step:'task', mode:'ok', reason:'', sel:[], dd:false, store: sc.coles ? (sc.storeOnFile || '') : '', storeEdited:false, name:'', signed:false, tried:false,
-    as:{ palD: rev ? 0 : sc.pc.pallet, palP:0, kegD: rev ? 0 : sc.pc.keg, kegP: rev ? sc.pc.keg : 0 } };
+    as:{ dC:0, dL:0, dP:0, kD: rev ? 0 : sc.pc.keg, cC:0, cL:0, cP:0, cK: rev ? sc.pc.keg : 0 }, posted:false };
 }
-const RA = () => S.ra || (S.ra = raInit('direct'));
+const RA = () => S.ra || (S.ra = raInit('group'));
 const raSc = () => RA_SCEN[RA().scen];
 const raOffered = () => RA_MASTER.filter(m => m.active && m.rider && m.types.includes(raSc().type));
 const raM = c => RA_MASTER.find(m => m.code === c);
 const raStoreOn = () => raSc().coles;
-const raOrder = () => RA().mode === 'fail' ? ['task','reason','photo','done'] : raSc().type === 'REVERSE' ? ['task','assets','extras','photo','sign','done'] : ['task','assets','extras','rel','photo','sign','done'];
+const raOrder = () => RA().mode === 'fail' ? ['task','reason','assets','photo','done'] : raSc().type === 'REVERSE' ? ['task','assets','extras','photo','sign','done'] : ['task','assets','extras','rel','photo','sign','done'];
 function raErrors(){ const r = RA(), out = [];
   if (raStoreOn()) { if (!r.store) out.push('Enter the Coles store number'); else if (!RA_STORE_RX.test(r.store)) out.push('Store number must be 4 digits'); }
   return out; }
@@ -3952,6 +3962,24 @@ function raCounter(key, title, help, kind){
   if (kind === 'del') return '<div class="ra-as del"><div class="ra-ash"><b>' + title + '</b><span class="ra-mut">' + help + '</span></div><div class="ra-ro">' + v + '</div></div>';
   return '<div class="ra-as pick"><div class="ra-ash"><b>' + title + '</b><span class="ra-mut">' + help + '</span></div>'
     + '<div class="ra-qty2"><button class="m" data-act="raAs" data-arg="' + key + '|-"' + (v ? '' : ' disabled') + '>−</button><span>' + v + '</span><button class="p" data-act="raAs" data-arg="' + key + '|+">+</button></div></div>'; }
+const raPalDel = () => { const sc = raSc(); return sc.type === 'REVERSE' || RA().mode === 'fail' ? 0 : sc.pc.pallet - (sc.rej || 0); };
+function raAsErr(){ const r = RA(), a = r.as, sc = raSc(), e = [], pd = raPalDel(), fail = r.mode === 'fail';
+  if (!fail && sc.type !== 'REVERSE' && a.dC + a.dL + a.dP !== pd) e.push('Split the ' + pd + ' delivered pallets into CHEP, Loscam and Plain (now ' + (a.dC + a.dL + a.dP) + ')');
+  if (sc.type === 'REVERSE' && !(a.cC + a.cL + a.cP + a.cK)) e.push('This stop has a return (SR): enter what you collected');
+  return e; }
+function raAssets(){ const r = RA(), a = r.as, sc = raSc(), pd = raPalDel(), rev = sc.type === 'REVERSE', fail = r.mode === 'fail', err = raAsErr(), sum = a.dC + a.dL + a.dP;
+  const del = rev || fail ? '' : '<div class="ra-grp">Delivered <span class="ra-req">*</span></div>'
+    + '<div class="ra-as del"><div class="ra-ash"><b>Pallets delivered</b><span class="ra-mut">' + (sc.rej ? sc.pc.pallet + ' on the SOs − ' + sc.rej + ' rejected' : 'From the PLT pieces delivered') + '</span></div><div class="ra-ro">' + pd + '</div></div>'
+    + (pd ? '<div class="am-split' + (sum === pd ? ' ok' : '') + '">' + amCtr('ra.as.dC', a.dC, 0, 'CHEP', '', 'b') + amCtr('ra.as.dL', a.dL, 0, 'Loscam', '', 'r') + amCtr('ra.as.dP', a.dP, 0, 'Plain', '', 'g') + '<div class="am-sum">' + sum + ' of ' + pd + ' split</div></div>' : '')
+    + '<div class="ra-as del"><div class="ra-ash"><b>Kegs delivered</b><span class="ra-mut">From the KEG pieces delivered</span></div><div class="ra-ro">' + a.kD + '</div></div>';
+  const col = '<div class="ra-grp">Collected ' + (rev ? '<span class="ra-req">* return stop</span>' : '<span class="ra-opt-l">optional</span>') + '</div>'
+    + amCtr('ra.as.cC', a.cC, 0, 'CHEP', '', 'b') + amCtr('ra.as.cL', a.cL, 0, 'Loscam', '', 'r') + amCtr('ra.as.cP', a.cP, 0, 'Plain', '', 'g') + amCtr('ra.as.cK', a.cK, 0, 'Kegs', '', '');
+  return raPhone('<div class="am-rcvh">🏪 <b>' + esc(sc.rcv) + '</b><span>' + sc.rcode + ' · address book</span></div>' + (fail ? '<div class="ra-mut">Delivery failed. You can still record empty pallets or kegs you collected.</div>' : '') + del + col
+    + (err.length && r.tried ? '<div class="ra-err">' + err.join('<br>') + '</div>' : ''), 'Asset capture', '<button class="ra-btn grn" data-act="raNext">SAVE ASSET COUNT</button>', sc.so + ' · ' + sc.cust); }
+function raLedgerRows(){ const r = RA(), a = r.as, sc = raSc(), out = [], ref = 'MEL-LM-061 · ' + sc.so;
+  if (a.dC + a.dL + a.dP + a.kD) out.push(amRow(amNow(), 'MEL', sc.rcode, 'LM trip', ref, 'Delivered', a.dC, a.dL, a.dP, a.kD, 'Driver BAMMEL10'));
+  if (a.cC + a.cL + a.cP + a.cK) out.push(amRow(amNow(), 'MEL', sc.rcode, 'LM trip', ref, 'Collected', -a.cC, -a.cL, -a.cP, -a.cK, 'Driver BAMMEL10'));
+  return out; }
 function raScreen(){
   const r = RA(), sc = raSc(), subl = sc.so + ' · ' + sc.cust, rev = sc.type === 'REVERSE';
   if (r.step === 'task') return raPhone('<div class="ra-card"><div class="ra-k">' + sc.so + '</div><div class="ra-pill">PREMIUM</div><div class="ra-rcv">' + esc(sc.rcv) + '</div><div class="ra-mut">' + esc(sc.addr) + '</div></div>'
@@ -3959,10 +3987,7 @@ function raScreen(){
     sc.so, '<button class="ra-btn red" data-act="raDel" data-arg="fail">→ ' + (rev ? 'NOT PICKED UP' : 'UNDELIVERED') + '</button><button class="ra-btn grn" data-act="raDel" data-arg="ok">→ ' + (rev ? 'PICKED UP' : 'DELIVERED') + '</button>');
   if (r.step === 'reason') return raPhone(['Customer Closed','Incorrect Address','No Access','No time','Outside Delivery Window','Other'].map(x => '<button class="ra-opt' + (r.reason === x ? ' on' : '') + '" data-act="raReason" data-arg="' + x + '"><span class="ra-rad"></span>' + x + '</button>').join(''), 'Undelivery reason',
     '<button class="ra-btn grn" data-act="raNext"' + (r.reason ? '' : ' disabled') + '>NEXT</button>', subl);
-  if (r.step === 'assets') return raPhone('<div class="ra-grp">Pallets</div>' + raCounter('palD', 'Pallets delivered', 'From the pieces you scanned', 'del') + raCounter('palP', 'Pallets picked up', 'How many empty pallets did you collect?', 'pick')
-    + '<div class="ra-grp">Kegs</div>' + raCounter('kegD', 'Kegs delivered', 'From the pieces you scanned', 'del') + raCounter('kegP', 'Kegs picked up', 'How many empty kegs did you collect?', 'pick')
-    + '<div class="ra-mut" style="margin-top:10px;text-align:center">This entry is recorded in the asset ledger for this receiver.</div>',
-    'Asset capture', '<button class="ra-btn grn" data-act="raNext">SAVE ASSET COUNT</button>', subl);
+  if (r.step === 'assets') return raAssets();
   if (r.step === 'extras') {
     const off = raOffered(), errs = raErrors(), on = raStoreOn();
     const dd = '<div class="ra-lbl">Extra services <span class="ra-opt-l">optional</span></div>'
@@ -3981,7 +4006,7 @@ function raScreen(){
   if (r.step === 'done') {
     const a = r.as;
     return raPhone('<div class="ra-okc">✓</div><div class="ra-rcv" style="text-align:center">' + (r.mode === 'fail' ? 'Attempt saved' : 'Task completed') + '</div>'
-      + (r.mode === 'fail' ? '<div class="ra-row"><span>Reason</span><b>' + esc(r.reason) + '</b></div>' : '<div class="ra-row"><span>Pallets</span><b>' + a.palD + ' delivered · ' + a.palP + ' picked up</b></div><div class="ra-row"><span>Kegs</span><b>' + a.kegD + ' delivered · ' + a.kegP + ' picked up</b></div><div class="ra-row"><span>Extras</span><b>' + (r.sel.map(c => raM(c).name).join(', ') || 'None') + '</b></div>' + (raStoreOn() ? '<div class="ra-row"><span>Store number</span><b>' + esc(r.store) + '</b></div>' : '')),
+      + (r.mode === 'fail' ? '<div class="ra-row"><span>Reason</span><b>' + esc(r.reason) + '</b></div>' : '<div class="ra-row"><span>Pallets</span><b>' + (a.dC + a.dL + a.dP) + ' delivered · ' + (a.cC + a.cL + a.cP) + ' collected</b></div><div class="ra-row"><span>Kegs</span><b>' + a.kD + ' delivered · ' + a.cK + ' collected</b></div><div class="ra-row"><span>Extras</span><b>' + (r.sel.map(c => raM(c).name).join(', ') || 'None') + '</b></div>' + (raStoreOn() ? '<div class="ra-row"><span>Store number</span><b>' + esc(r.store) + '</b></div>' : '')),
       '', '<button class="ra-btn grn" data-act="raReset">NEXT TASK</button>');
   }
   const ex = { rel:['Receiver Relation','Who received the goods (existing step).'], photo:['Take Photo','Up to 2 delivery photos (existing step).'] }[r.step];
@@ -3990,19 +4015,20 @@ function raScreen(){
 function raSaved(){
   const r = RA(), sc = raSc(), a = r.as, fail = r.mode === 'fail';
   return '<div class="ra-pan"><h4>What Shipsy saves when the driver finishes</h4>'
-    + '<div class="ra-k2">Asset ledger · ' + esc(sc.rcv) + '</div>' + (fail ? '<div class="ra-mut">Nothing (failed attempt)</div>' : '<table class="ra-t"><thead><tr><th></th><th>Delivered (to receiver)</th><th>Picked up (back to depot)</th></tr></thead><tbody><tr><td>Pallets</td><td class="num">' + a.palD + '</td><td class="num">' + a.palP + '</td></tr><tr><td>Kegs</td><td class="num">' + a.kegD + '</td><td class="num">' + a.kegP + '</td></tr></tbody></table>')
+    + '<div class="ra-k2">Asset ledger rows · ' + esc(sc.rcv) + ' (written when the stop is finished)</div>' + (raLedgerRows().length ? '<table class="ra-t"><thead><tr><th>Type</th><th class="num">Pallets</th><th class="num">CHEP</th><th class="num">Loscam</th><th class="num">Plain</th><th class="num">Kegs</th></tr></thead><tbody>' + raLedgerRows().map(x => '<tr><td>' + x.type + '</td><td class="num"><b>' + amN(amPal(x)) + '</b></td><td class="num">' + amN(x.C) + '</td><td class="num">' + amN(x.L) + '</td><td class="num">' + amN(x.P) + '</td><td class="num">' + amN(x.K) + '</td></tr>').join('') + '</tbody></table><div class="ra-mut">+ = the receiver holds more, − = fewer. See Hub Ops app · Asset ledger.</div>' : '<div class="ra-mut">No row (nothing delivered or collected)</div>')
     + '<div class="ra-k2">Extra services (supplementary service request)</div><div class="ra-mut">' + (!fail && r.sel.length ? r.sel.join(', ') + ' · on ' + sc.so + ' · Fulfilled · driver-added, waits for transport manager approval' : 'None, no request created') + '</div>'
     + '<div class="ra-k2">Coles store number (SO custom field)</div><div class="ra-mut">' + (raStoreOn() && !fail ? (r.store ? esc(r.store) : '<span class="ra-red">empty</span>') + (sc.storeOnFile && r.store && r.store !== sc.storeOnFile ? ' · changed from ' + sc.storeOnFile + ', alert to TM' : '') : 'Not asked (receiver is not Coles)') + '</div>'
     + '<div class="ra-k2">Goes to</div><div class="ra-mut">POD PDF · status webhook to BC · Receivables › Calculation Details (extras as “Added by Driver”)</div></div>'; }
 function pageRapp(){
   const r = RA();
   const edge = [
-    ['Asset capture','Custom screen (own BRD), replaces today’s EPAL Handling. Delivered pallets and kegs are filled in automatically from the pieces scanned at the stop (read only, green). Picked up pallets and kegs are entered by the driver with − / + (red). On a return pickup (SR) the kegs scanned on the SR count as picked up.'],
+    ['Asset capture','Custom screen (own BRD), replaces today’s EPAL Handling. Receiver at the top (address book). Delivered pallets and kegs come from the PLT and KEG pieces delivered (read only). The driver must split delivered pallets into CHEP, Loscam and Plain. Collected is optional, but mandatory when the stop has a return (SR).'],
     ['Extra services','Optional multi-select. Only services that are active and switched on for the Rider app, and valid for a delivery or a return, are listed. Nothing selected = no request. No quantities on this screen.'],
     ['Coles store number','At the bottom of the Extra Services screen. Greyed out unless the receiver is Coles (flag on the receiver in the address book). For Coles it is mandatory: 4 digits in this demo, the real rule comes from config. Prefilled from the address book when known; a change is flagged to the transport manager.'],
-    ['Partial delivery','Same screens. Delivered counts come from the pieces actually scanned, so a pallet not handed over is not counted.'],
-    ['Failed delivery','Goes reason → photo, without these screens. Open point: allow picking up empty pallets or kegs on a failed delivery?'],
-    ['Several SOs at one stop','Pallets and kegs: once per stop (they belong to the receiver, not the SO). Extras and store number: once per SO. Open point to confirm.'],
+    ['Partial delivery / rejection','Delivered counts drop by the rejected pieces. Group delivery example: 5 SOs, 10 pallets, 1 rejected → the driver confirms 9 and splits the 9.'],
+    ['Failed delivery','Reason → Asset capture (Collected only) → photo. The driver can still record empties collected.'],
+    ['Several SOs at one stop','Pallets and kegs: once per stop and receiver, adding up all its SOs. Extras and store number: once per SO.'],
+    ['Ledger rows','Delivered row (+) and Collected row (−) per stop, also when they cancel out. Not written for 3PL carrier deliveries.'],
     ['Offline','Entries are saved on the phone and sent with the delivery.'],
     ['After Done','The driver can’t edit. The transport manager corrects counts and extras on the dashboard.'],
   ];
@@ -4024,7 +4050,7 @@ Object.assign(A, {
   raDd(){ RA().dd = !RA().dd; },
   raTog(c){ const r = RA(); r.sel = r.sel.includes(c) ? r.sel.filter(x => x !== c) : r.sel.concat(c); },
   raSign(){ RA().signed = true; },
-  raNext(){ const r = RA(), o = raOrder(); if (r.step === 'extras') { r.tried = true; r.dd = false; if (raErrors().length) return; } r.step = o[Math.min(o.indexOf(r.step) + 1, o.length - 1)]; },
+  raNext(){ const r = RA(), o = raOrder(); if (r.step === 'extras') { r.tried = true; r.dd = false; if (raErrors().length) return; } if (r.step === 'assets') { r.tried = true; if (raAsErr().length) return; r.tried = false; } r.step = o[Math.min(o.indexOf(r.step) + 1, o.length - 1)]; if (r.step === 'done' && !r.posted) { r.posted = true; AMS().rows.push(...raLedgerRows()); } },
   raBack(){ const r = RA(), o = raOrder(), i = o.indexOf(r.step); if (i > 0 && r.step !== 'done') r.step = o[i - 1]; if (r.step === 'task') r.mode = 'ok'; },
 });
 document.addEventListener('input', e => {
@@ -4134,127 +4160,171 @@ Object.assign(A, {
 });
 document.addEventListener('input', e => { if (e.target.id !== 'rlManual' || !S.rl) return; S.rl.manual = e.target.value.toUpperCase();
   render.keep = true; render(); const n = document.getElementById('rlManual'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
-/* ===== HUB OPS APP · ASSET LEDGER (add / edit adjustments, TKT-119711) =====
-   Structure (proposal, to confirm in the asset session): one ledger line per movement, with an owner account (hub or receiver),
-   asset type, + / − quantity, source (LM delivery, LM pickup, MM dispatch, MM receive, adjustment, opening balance) and reference.
-   Hub balance per asset type = sum of the hub's lines. Lines are never edited; a correction is a new line. */
-const AL_TYPES = [ { k:'CHEP', l:'CHEP pallet', c:'#1D4ED8' }, { k:'LOSCAM', l:'Loscam pallet', c:'#D92D20' }, { k:'PLAIN', l:'Plain pallet', c:'#667085' }, { k:'KEG', l:'Keg', c:'#B54708' } ];
-const AL_REASONS = ['Opening balance','Count correction','Damaged','Lost','Found','Wrong pallet type','Missed exchange at delivery','Line-haul count difference','Other'];
-const AL_RCV = [ { code:'RCV-10231', n:'Toorak Cellars' }, { code:'RCV-10442', n:'Coles Prahran' }, { code:'RCV-10519', n:'Prahran Wine Bar' }, { code:'RCV-10601', n:'Fitzroy Taphouse' } ];
-const AL_SEED = [
-  { id:'AL-0001', d:'01 Dec 09:00', acct:'MEL', at:'CHEP', q:120, src:'Opening balance', ref:'Go-live', by:'Scott (TM)', reason:'Opening balance', note:'Stock count 30 Nov' },
-  { id:'AL-0002', d:'01 Dec 09:00', acct:'MEL', at:'LOSCAM', q:80, src:'Opening balance', ref:'Go-live', by:'Scott (TM)', reason:'Opening balance', note:'Stock count 30 Nov' },
-  { id:'AL-0003', d:'01 Dec 09:00', acct:'MEL', at:'PLAIN', q:40, src:'Opening balance', ref:'Go-live', by:'Scott (TM)', reason:'Opening balance', note:'Stock count 30 Nov' },
-  { id:'AL-0004', d:'01 Dec 09:00', acct:'MEL', at:'KEG', q:60, src:'Opening balance', ref:'Go-live', by:'Scott (TM)', reason:'Opening balance', note:'Stock count 30 Nov' },
-  { id:'AL-0011', d:'06 Dec 05:40', acct:'MEL', at:'CHEP', q:-34, src:'MM dispatch', ref:'Trip MM-0045 → SYD', by:'Yard hand', cp:'SYD (in transit)' },
-  { id:'AL-0014', d:'06 Dec 18:10', acct:'MEL', at:'LOSCAM', q:20, src:'MM receive', ref:'Trip MM-0039 ← SYD', by:'Yard hand', cp:'SYD' },
-  { id:'AL-0021', d:'07 Dec 10:12', acct:'MEL', at:'CHEP', q:-1, src:'LM delivery', ref:'SO PRE00147', by:'Driver BAMMEL10', cp:'Toorak Cellars' },
-  { id:'AL-0022', d:'07 Dec 11:05', acct:'MEL', at:'KEG', q:2, src:'LM pickup', ref:'SR PRE00160', by:'Driver BAMMEL10', cp:'Fitzroy Taphouse' },
-  { id:'AL-0023', d:'07 Dec 16:30', acct:'MEL', at:'CHEP', q:-3, src:'Adjustment', ref:'—', by:'Scott (TM)', reason:'Damaged', note:'3 broken CHEP in bay 4' },
+/* ===== HUB OPS APP · ASSET LEDGER v2 (10 Dec, after the BAM asset workshop) =====
+   One ledger row per transaction: Date | Hub | Receiver | Source | Type | Pallets | CHEP | Loscam | Plain | Kegs.
+   Numbers are signed from the receiver's side: + the receiver now holds more, − fewer. Pallets = CHEP + Loscam + Plain.
+   Receivers come from the address book (RAM); every hub is also a receiver.
+   Rows are written: LM = rider finishes the stop (Delivered +, Collected −); MM = trip freeze (Sent, not counted in the
+   receiver's balance) and Finish Unloading (Received, counted); Manual = Save (Incoming +, Outgoing −).
+   Bag seal saves the counts on the bag only. Table: projectx returnableassetmovement (Lux), extended. */
+const AM_RCV = [
+  { code:'HUB-MEL', n:'Melbourne DC', hub:'MEL' }, { code:'HUB-SYD', n:'Sydney DC', hub:'SYD' }, { code:'HUB-BNE', n:'Brisbane DC', hub:'BNE' }, { code:'HUB-ADL', n:'Adelaide DC', hub:'ADL' },
+  { code:'RCV-10231', n:'Toorak Cellars' }, { code:'RCV-10442', n:'Coles Prahran' }, { code:'RCV-10519', n:'Prahran Wine Bar' }, { code:'RCV-10601', n:'Fitzroy Taphouse' },
+  { code:'RCV-10655', n:'Camden Hotel Caulfield' }, { code:'RCV-10702', n:'Richmond Bottle Shop' } ];
+const AM_K = [['C','CHEP','#1D4ED8'],['L','Loscam','#D92D20'],['P','Plain','#667085'],['K','Kegs','#B54708']];
+const AM_TYPE = { Delivered:'#1D4ED8', Collected:'#D92D20', Sent:'#7A5AF8', Received:'#7A5AF8', Incoming:'#027A48', Outgoing:'#B54708' };
+const AM_REASONS = ['Opening balance','Stocktake','Damaged','Lost','Found','Wrong pallet type','Carrier delivery','Other'];
+const amR = code => AM_RCV.find(r => r.code === code) || { n:code };
+const amRow = (d, hub, rcv, src, ref, type, C, L, P, K, by) => ({ d, hub, rcv, src, ref, type, C, L, P, K, by });
+const AM_SEED = () => [
+  amRow('01 Dec 09:00','MEL','HUB-MEL','Manual','Opening balance','Incoming',80,30,10,60,'Scott (hub manager)'),
+  amRow('01 Dec 09:00','SYD','HUB-SYD','Manual','Opening balance','Incoming',60,40,0,20,'Sydney hub manager'),
+  amRow('08 Dec 10:12','MEL','RCV-10231','LM trip','MEL-LM-058 · PRE00141','Delivered',2,1,0,0,'Driver BAMMEL10'),
+  amRow('08 Dec 10:12','MEL','RCV-10231','LM trip','MEL-LM-058 · PRE00141','Collected',-2,0,0,0,'Driver BAMMEL10'),
+  amRow('08 Dec 11:05','MEL','RCV-10601','LM trip','MEL-LM-058 · SR PRE00145','Collected',0,0,0,-2,'Driver BAMMEL10'),
+  amRow('09 Dec 18:30','MEL','HUB-SYD','MM trip','MEL_UAT00044','Sent',7,5,0,0,'Loader MEL'),
+  amRow('10 Dec 06:40','SYD','HUB-SYD','MM trip','MEL_UAT00044','Received',7,4,0,0,'Unloader SYD'),
+  amRow('10 Dec 09:20','MEL','RCV-10519','LM trip','MEL-LM-060 · PRE00149','Delivered',0,0,0,3,'Driver BAMMEL12'),
+  amRow('10 Dec 09:20','MEL','RCV-10519','LM trip','MEL-LM-060 · PRE00149','Collected',0,0,0,-4,'Driver BAMMEL12'),
 ];
-function alInit(){ return { step:'menu', q:'', lines:AL_SEED.map(x => Object.assign({}, x)), f:alBlank(), last:null, sel:null, filter:'ALL', tried:false }; }
-function alBlank(){ return { acct:'HUB', rcv:'', at:'', dir:'', q:0, reason:'', ref:'', note:'', photo:false, rev:null }; }
-const AL = () => S.al || (S.al = alInit());
-const alBal = (k, acct) => AL().lines.filter(l => l.acct === (acct || 'MEL') && l.at === k).reduce((a, l) => a + l.q, 0);
-const alT = k => AL_TYPES.find(t => t.k === k);
-function alErrs(){ const f = AL().f, e = [];
-  if (!f.dir) e.push('Select the action'); if (f.acct === 'RCV' && !f.rcv) e.push('Pick the receiver'); if (!f.at) e.push('Select the asset type');
-  if (!f.q) e.push('Quantity must be more than 0');
-  if (!f.reason) e.push('Pick a reason');
-  if (!f.note.trim()) e.push('Add a note');
-  return e; }
-const alPh = (...x) => raPhone(...x).replace('class="ra-phone"', 'class="ra-phone ho"');
-const AL_CAT = { 'LM delivery':['Delivery','#1D4ED8'], 'LM pickup':['Return','#D92D20'], 'MM dispatch':['Middle mile','#7A5AF8'], 'MM receive':['Middle mile','#7A5AF8'], 'Adjustment':['Adjustment','#B54708'], 'Opening balance':['Opening','#027A48'] };
-const AL_CHIPS = [['ALL','All'],['Delivery','Delivery'],['Return','Returns'],['Middle mile','Middle mile'],['Adjustment','Adjustments']];
-function alMenu(){
-  const g = ['Trip','Consignment','Loading','Unloading','Sorting','Inbound','Outbound','Shelf','Bags'];
-  return alPh(g.map(x => '<div class="al-mg">' + x + '<span>⌄</span></div>').join('')
-    + '<div class="al-mg on">Asset Handling <b class="al-new">CUSTOM</b><span>⌃</span></div><button class="al-ms" data-act="alNew">Manual entry</button><button class="al-ms" data-act="alHome">Ledger</button>',
-    'Dashboard', '', 'Melbourne DC · MEL_UAT'); }
-function alHome(){
-  const a = AL(), q = (a.q || '').toLowerCase();
-  const rows = a.lines.filter(l => l.acct === 'MEL' && (a.filter === 'ALL' || (AL_CAT[l.src] || [])[0] === a.filter) && (!q || ((l.cp || '') + ' ' + l.ref).toLowerCase().includes(q))).slice().reverse();
-  const days = {}; rows.forEach(l => (days[l.d.slice(0, 6)] = days[l.d.slice(0, 6)] || []).push(l));
-  return alPh('<div class="al-bal">' + AL_TYPES.map(t => '<div><span class="al-dot" style="background:' + t.c + '"></span><b>' + alBal(t.k) + '</b><span>' + t.l.replace(' pallet', '') + '</span></div>').join('') + '</div>'
-    + '<div class="al-srch"><input id="alQ" class="ra-in" placeholder="Search receiver, SO or trip" value="' + esc(a.q || '') + '"><button class="al-cal" aria-label="Date filter">📅</button></div>'
-    + '<div class="al-chips">' + AL_CHIPS.map(([k, l]) => '<button class="' + (a.filter === k ? 'on' : '') + '" data-act="alFilter" data-arg="' + k + '">' + l + '</button>').join('') + '</div>'
-    + '<div class="al-lh"><b>Ledger</b><span class="ra-mut">Melbourne DC · all asset types</span></div>'
-    + (rows.length ? '' : '<div class="ra-empty">No lines</div>')
-    + Object.entries(days).map(([d, ls]) => { const pin = ls.filter(l => l.q > 0).reduce((x, l) => x + l.q, 0), pout = ls.filter(l => l.q < 0).reduce((x, l) => x + l.q, 0);
-      return '<div class="al-day"><b>' + d + '</b><span><i class="ra-g">+' + pin + '</i> | <i class="ra-red">' + pout + '</i></span></div>'
-        + ls.map(l => { const c = AL_CAT[l.src] || ['', '#667085'];
-          return '<button class="al-ln2" style="border-left-color:' + c[1] + '" data-act="alOpen" data-arg="' + l.id + '"><div><span class="al-tag" style="color:' + c[1] + ';background:' + c[1] + '14">' + c[0] + '</span> <b>' + esc(l.cp || l.reason || l.src) + '</b><div class="ra-mut" style="margin:2px 0 0">' + esc(l.ref) + ' · ' + alT(l.at).l + '</div></div><span class="al-q ' + (l.q < 0 ? 'neg' : 'pos') + '">' + (l.q > 0 ? '+' : '') + l.q + ' ›</span></button>'; }).join(''); }).join(''),
-    'Asset ledger', '<button class="ra-btn grn" data-act="alNew">+ MANUAL ENTRY</button>');
-}
-function alAdd(){
-  const a = AL(), f = a.f, errs = alErrs(), bal = f.acct === 'HUB' ? alBal(f.at) : null;
-  const sel = (id, ph, opts, v) => '<select id="' + id + '" class="ra-in"><option value="">' + ph + '</option>' + opts.map(([k, l]) => '<option value="' + k + '"' + (v === k ? ' selected' : '') + '>' + l + '</option>').join('') + '</select>';
-  return alPh((f.rev ? '<div class="rl-toast">Reversing ' + f.rev + '. A new line is added; the old line stays.</div>' : '') + '<div class="al-form">'
-    + '<div class="ra-lbl">Select Action <span class="ra-req">*</span></div>' + sel('alDir', 'Select action', [['+','Asset incoming (add to balance)'],['-','Asset outgoing (remove from balance)']], f.dir)
-    + '<div class="ra-lbl">Account <span class="ra-req">*</span></div><div class="al-seg">' + [['HUB','This hub (MEL)'],['RCV','A receiver']].map(([v, l]) => '<button class="' + (f.acct === v ? 'on' : '') + '" data-act="alSet" data-arg="acct|' + v + '">' + l + '</button>').join('') + '</div>'
-    + (f.acct === 'RCV' ? sel('alRcv', 'Select receiver (address book)', AL_RCV.map(r => [r.code, r.n + ' · ' + r.code]), f.rcv) : '')
-    + '<div class="ra-lbl">Asset type <span class="ra-req">*</span></div>' + sel('alAt', 'Select asset type', AL_TYPES.map(t => [t.k, t.l]), f.at)
-    + '<div class="ra-lbl">Enter Quantity <span class="ra-req">*</span></div><input id="alQty" class="ra-in" inputmode="numeric" placeholder="Quantity" value="' + (f.q || '') + '">'
-    + (bal !== null && f.q ? '<div class="ra-mut">MEL ' + alT(f.at).l + ' balance ' + bal + ' → <b>' + (bal + (f.dir === '+' ? f.q : -f.q)) + '</b></div>' : '')
-    + '<div class="ra-lbl">Reason <span class="ra-req">*</span></div>' + sel('alReason', 'Select reason', AL_REASONS.map(r => [r, r]), f.reason)
-    + '<div class="ra-lbl">Reference <span class="ra-opt-l">optional · SO, SR or trip</span></div><input id="alRef" class="ra-in" placeholder="e.g. PRE00147 or MM-0045" value="' + esc(f.ref) + '">'
-    + '<div class="ra-lbl">Comments <span class="ra-req">*</span></div><input id="alNote" class="ra-in" placeholder="Write a comment" value="' + esc(f.note) + '">'
-    + '<button class="ra-ph' + (f.photo ? ' ok' : '') + '" data-act="alPhoto">' + (f.photo ? '📷 Photo added' : '📷 Add photo (optional)') + '</button></div>'
-    + (errs.length && a.tried ? '<div class="ra-err">' + errs.join('<br>') + '</div>' : ''),
-    f.rev ? 'Reverse entry' : 'Manual Entry', '<button class="ra-btn grn" data-act="alSave">SAVE ENTRY</button>', 'Melbourne DC · Scott (TM)');
-}
-function alSaved(){ const l = AL().lines.find(x => x.id === AL().last);
-  return alPh('<div class="ra-okc">✓</div><div class="ra-rcv" style="text-align:center">Entry saved</div>'
-    + '<div class="al-sv"><div><b class="' + (l.q < 0 ? 'ra-red' : 'ra-g') + '">' + (l.q > 0 ? '+' : '') + l.q + '</b><span>' + alT(l.at).l + '</span></div><div><b>' + (l.acct === 'MEL' ? alBal(l.at) : '—') + '</b><span>Hub balance now</span></div></div>'
-    + alRows(l), 'Asset ledger', '<button class="ra-btn grn" data-act="alHome">DONE</button>'); }
-function alRows(l){ const r = AL_RCV.find(x => x.code === l.acct);
-  return [['Entry', l.id], ['Account', l.acct === 'MEL' ? 'Hub · Melbourne DC' : 'Receiver · ' + (r ? r.n : l.acct)], ['Source', l.src], ['Reference', l.ref || '—'], ['Reason', l.reason || '—'], ['Note', l.note || '—'], ['By', l.by], ['Recorded at', l.d]]
-    .map(([k, v]) => '<div class="ra-row"><span>' + k + '</span><b>' + esc(v) + '</b></div>').join(''); }
-function alDetail(){ const l = AL().lines.find(x => x.id === AL().sel);
-  return alPh('<div class="al-sv"><div><b class="' + (l.q < 0 ? 'ra-red' : 'ra-g') + '">' + (l.q > 0 ? '+' : '') + l.q + '</b><span>' + alT(l.at).l + '</span></div></div>' + alRows(l)
-    + '<div class="ra-mut" style="margin-top:10px">Ledger lines can’t be edited or deleted. To fix this line, add a reversing entry.</div>',
-    l.id, '<button class="ra-btn red" data-act="alRev" data-arg="' + l.id + '">REVERSE THIS ENTRY</button>'); }
-function alSide(){
-  const a = AL(), last = a.lines.slice(-6).reverse();
-  const struct = [
-    ['Line id','AL-0023','System'],['Date and time','07 Dec 16:30','System'],['Account (owner)','Hub MEL, or a receiver code','Who holds the assets after this line'],
-    ['Counterparty','Receiver, other hub, “in transit”','The other side of the move'],['Asset type','CHEP / Loscam / plain pallet, keg','Keg size: open'],
-    ['Quantity','+ in, − out','Negative balances allowed'],['Source','LM delivery, LM pickup, MM dispatch, MM receive, Adjustment, Opening balance',''],
-    ['Reference','SO, SR or MM trip','Optional on adjustments'],['BAM client','From the SO','For per-client reports'],['Reason, note, photo','Adjustments only','Reason from a fixed list'],['Who, device','User and app','Audit'] ];
-  const flows = [
-    ['LM delivery (rider asset capture)','Hub −2 CHEP · Receiver +2 CHEP'],['LM pickup / SR','Receiver −2 kegs · Hub +2 kegs'],
-    ['MM dispatch (trip level)','MEL −34 CHEP · in transit +34'],['MM receive (trip level)','in transit −34 · SYD +32 · difference 2 flagged'],
-    ['Adjustment (this screen)','One line on the hub or a receiver, + or −, with reason and note'],['Opening balance','An adjustment dated at go-live, per hub and asset type'] ];
-  return '<div class="ra-pan"><h4>Proposed ledger line (one structure for LM, MM and adjustments)</h4><table class="ra-t"><thead><tr><th>Field</th><th>Example</th><th>Note</th></tr></thead><tbody>' + struct.map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td class="muted">' + r[2] + '</td></tr>').join('') + '</tbody></table></div>'
-    + '<div class="ra-pan"><h4>How each event writes lines</h4><table class="ra-t"><tbody>' + flows.map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>').join('') + '</tbody></table><div class="ra-mut" style="margin-top:6px">Hub balance per asset type = sum of the hub’s lines. Receiver balance = sum of the receiver’s lines.</div></div>'
-    + '<div class="ra-pan"><h4>Last lines saved (live from the phone)</h4><table class="ra-t"><thead><tr><th>Line</th><th>Account</th><th>Type</th><th>Qty</th><th>Source</th><th>Reason</th></tr></thead><tbody>' + last.map(l => '<tr><td>' + l.id + '</td><td>' + (l.acct === 'MEL' ? 'MEL' : (AL_RCV.find(r => r.code === l.acct) || {}).n) + '</td><td>' + alT(l.at).l + '</td><td class="num ' + (l.q < 0 ? 'ra-red' : 'ra-g') + '">' + (l.q > 0 ? '+' : '') + l.q + '</td><td>' + l.src + '</td><td>' + (l.reason || '—') + '</td></tr>').join('') + '</tbody></table></div>'
-    + '<div class="ra-pan"><h4>To agree in the asset session</h4><dl class="ra-dl">'
-    + [['Owner level','Hub (each depot runs its own pallet account) and receiver. Also BAM client?'],['Asset types','CHEP, Loscam, plain pallets, kegs. Keg size (30 L, 19 L) tracked or counts only?'],['Middle mile','Count at trip level on dispatch and receive; who counts and on which device'],['Reasons','Final list of adjustment reasons'],['Permission','Who can adjust; maker-checker needed?'],['Opening balance','Per hub and asset type at go-live; per receiver too?']].map(([k, v]) => '<dt>' + k + '</dt><dd>' + v + '</dd>').join('') + '</dl></div>';
-}
-function alScreen(){ const s = AL().step; return s === 'menu' ? alMenu() : s === 'add' ? alAdd() : s === 'saved' ? alSaved() : s === 'detail' ? alDetail() : alHome(); }
-function pageAl(){
-  return '<div class="ph"><div><h1>Hub Ops app · Asset ledger</h1><div class="small muted">Add or edit asset ledger entries · TKT-119711 · structure is a proposal for the asset session</div></div></div>'
-    + '<div class="rl-bar2"><button class="btn sm" data-act="alGo" data-arg="menu">Hub Ops menu</button><i>›</i><span class="nw">Asset Handling <b>CUSTOM</b></span><i>›</i><button class="btn sm" data-act="alNew">Manual entry</button><button class="btn sm" data-act="alGo" data-arg="home">Ledger</button><span class="ra-mut" style="margin:0 0 0 8px">Same pattern as Lux EPAL Handling (Manual entry + Ledger); BAM structure</span></div>'
-    + '<div class="ra-wrap"><div>' + alScreen() + '</div><div class="ra-side">' + alSide() + '</div></div>'; }
+const AMS = () => S.am || (S.am = { tab:'mm', rows:AM_SEED(), led:{ step:'home', q:'', sel:null, all:false }, man:amManBlank(), mm:amMmInit(), at:'MEL' });
+const amPal = r => r.C + r.L + r.P;
+const amN = v => v > 0 ? '+' + v : String(v);
+const amCounts = r => r.type !== 'Sent';
+function amBal(code, rows){ const b = { C:0, L:0, P:0, K:0 }; rows.filter(r => r.rcv === code && amCounts(r)).forEach(r => AM_K.forEach(([k]) => b[k] += r[k])); return b; }
+function amHubStock(hub){ const a = AMS(), me = AM_RCV.find(r => r.hub === hub).code, b = amBal(me, a.rows);
+  a.rows.filter(r => r.hub === hub && r.rcv !== me).forEach(r => AM_K.forEach(([k]) => b[k] -= r[k])); return b; }
+const amPh = (inner, title, foot, sub) => raPhone(inner, title, foot, sub).replace('class="ra-phone"', 'class="ra-phone ho"').replace('data-act="raBack"', 'data-act="amBack"');
+const amNow = () => '10 Dec ' + new Date().toTimeString().slice(0, 5);
+/* counter: path like "mm.c.C" or "ra.as.cK" */
+function amCtr(path, v, min, label, help, tone){
+  return '<div class="am-ctr ' + (tone || '') + '"><div><b>' + label + '</b>' + (help ? '<span>' + help + '</span>' : '') + '</div><div class="ra-qty2"><button class="m" data-act="amInc" data-arg="' + path + '|-1"' + (v > (min || 0) ? '' : ' disabled') + '>−</button><span>' + v + '</span><button class="p" data-act="amInc" data-arg="' + path + '|1">+</button></div></div>'; }
+function amPick(path, st){ /* receiver search over the address book */
+  const sel = st.rcv ? amR(st.rcv) : null, q = (st.rq || '').toLowerCase();
+  if (sel && !st.rOpen) return '<div class="ra-lbl">Receiver <span class="ra-req">*</span></div><button class="ra-dd" data-act="amROpen" data-arg="' + path + '"><span><b>' + esc(sel.n) + '</b> <span class="ra-mut">' + sel.code + (sel.hub ? ' · hub' : '') + '</span></span><span>Change</span></button>';
+  const hits = AM_RCV.filter(r => !q || (r.n + ' ' + r.code).toLowerCase().includes(q)).slice(0, 6);
+  return '<div class="ra-lbl">Receiver <span class="ra-req">*</span> <span class="ra-opt-l">from the address book · hubs included</span></div><input id="amRq" data-path="' + path + '" class="ra-in" placeholder="Search receiver or hub" value="' + esc(st.rq || '') + '">'
+    + '<div class="ra-menu">' + (hits.length ? hits.map(r => '<button class="ra-mi" data-act="amRSet" data-arg="' + path + '|' + r.code + '">' + (r.hub ? '🏭 ' : '🏪 ') + esc(r.n) + '<span class="ra-tag">' + r.code + '</span></button>').join('')
+      : '<div class="ra-err" style="margin:6px">Not in the address book. Ask the transport manager to add this receiver, then record the entry.</div>') + '</div>'; }
+const amGet = path => path.split('.').reduce((o, k) => o[k], { mm:AMS().mm, man:AMS().man, ra:RA() });
+
+/* ---------- middle mile: bag seal → trip loading + freeze → unloading + Finish Unloading ---------- */
+const AM_BAG = { id:'BAG035', dest:'SYD', pcs:[['PRE00201','CTN',4],['PRE00201','PLT',1],['PRE00204','PLT',2],['PRE00207','KEG',1],['PRE00207','CTN',2]] };
+const AM_LOOSE = [['PRE00211','PLT',2],['PRE00211','CTN',3],['PRE00214','KEG',1]];
+const amCnt = (pcs, t) => pcs.filter(p => p[1] === t).reduce((a, p) => a + p[2], 0);
+function amMmInit(){ return { step:'bag', bag:null, sent:null, got:null, c:null }; }
+function amConfirmInit(kind){ const m = AMS().mm;
+  if (kind === 'bag') return { kind, rcv:'HUB-SYD', rq:'', tot:amCnt(AM_BAG.pcs,'PLT'), C:0, L:0, P:0, K:amCnt(AM_BAG.pcs,'KEG'), kMin:amCnt(AM_BAG.pcs,'KEG') };
+  if (kind === 'load') { const b = m.bag, lp = amCnt(AM_LOOSE,'PLT'), lk = amCnt(AM_LOOSE,'KEG');
+    return { kind, rcv:'HUB-SYD', rq:'', tot:b.tot + lp, C:b.C, L:b.L, P:b.P, K:b.K + lk, kMin:b.K + lk, fromBag:b, loose:{ p:lp, k:lk } }; }
+  const s = m.sent; return { kind:'unload', rcv:'HUB-SYD', rq:'', tot:s.tot, C:s.C, L:s.L, P:s.P, K:s.K, kMin:0 }; }
+function amCErr(c){ const e = []; if (!c.rcv) e.push('Select the receiver'); if (c.C + c.L + c.P !== c.tot) e.push('CHEP + Loscam + Plain must add up to ' + c.tot + ' pallets (now ' + (c.C + c.L + c.P) + ')'); return e; }
+function amConfirm(c){
+  const lbl = { bag:['Confirm assets in this bag','NEXT · SEAL BAG','Saved on the bag only. No ledger row: the trip records it.'],
+    load:['Confirm assets on this trip','NEXT · FREEZE TRIP','On Freeze trip, Shipsy writes one Sent row and saves the counts on the trip for the manifest.'],
+    unload:['Confirm assets received','FINISH UNLOADING','On Finish Unloading, Shipsy writes one Received row.'] }[c.kind];
+  const err = amCErr(c), sum = c.C + c.L + c.P;
+  return amPh(amPick('mm.c', c)
+    + (c.kind === 'load' ? '<div class="am-brk"><b>From bags</b> BAG035: ' + c.fromBag.tot + ' pallets (' + c.fromBag.C + ' CHEP, ' + c.fromBag.L + ' Loscam, ' + c.fromBag.P + ' plain), ' + c.fromBag.K + ' keg<br><b>Loose</b> PRE00211, PRE00214: ' + c.loose.p + ' pallets, ' + c.loose.k + ' keg · <i>split the loose pallets</i></div>' : '')
+    + (c.kind === 'unload' ? '<div class="am-brk">Sent from MEL on MEL_UAT00045: ' + AMS().mm.sent.tot + ' pallets, ' + AMS().mm.sent.K + ' kegs. Enter what you actually received.</div>' : '')
+    + '<div class="ra-grp">Pallets</div>' + amCtr('mm.c.tot', c.tot, 0, 'Pallets ' + (c.kind === 'unload' ? 'received' : 'moving'), c.kind === 'unload' ? 'Prefilled from what was sent' : 'From the PLT pieces scanned · change if needed')
+    + '<div class="am-split' + (sum === c.tot ? ' ok' : '') + '">' + amCtr('mm.c.C', c.C, 0, 'CHEP', 'blue', 'b') + amCtr('mm.c.L', c.L, 0, 'Loscam', 'red', 'r') + amCtr('mm.c.P', c.P, 0, 'Plain', '', 'g')
+    + '<div class="am-sum">' + sum + ' of ' + c.tot + ' split</div></div>'
+    + '<div class="ra-grp">Kegs</div>' + amCtr('mm.c.K', c.K, c.kMin, 'Kegs ' + (c.kind === 'unload' ? 'received' : 'moving'), c.kind === 'unload' ? 'Can go down if a keg is missing' : 'From the KEG pieces scanned · can go up, not below ' + c.kMin)
+    + '<div class="ra-mut" style="margin-top:8px">' + lbl[2] + '</div>' + (err.length && c.tried ? '<div class="ra-err">' + err.join('<br>') + '</div>' : ''),
+    lbl[0], '<button class="ra-btn grn" data-act="amMmNext">' + lbl[1] + '</button>', c.kind === 'unload' ? 'Sydney DC · Unloader · MEL_UAT00045' : 'Melbourne DC · Loader · ' + (c.kind === 'bag' ? 'BAG035 → SYD' : 'MEL_UAT00045 → SYD')); }
+function amScanList(title, groups, btn, sub){
+  return amPh(groups.map(([h, pcs]) => '<div class="ra-grp">' + h + '</div>' + pcs.map(p => '<div class="rl-old"><span class="rl-od">✓</span><span>' + p[0] + '</span><span class="ra-tag">' + p[2] + ' × ' + p[1] + '</span></div>').join('')).join(''),
+    title, '<button class="ra-btn grn" data-act="amMmNext">' + btn + '</button>', sub); }
+function amMmScreen(){ const m = AMS().mm;
+  if (m.step === 'bag') return amScanList('Create bag · BAG035', [['Scanned into the bag (destination SYD)', AM_BAG.pcs]], 'DONE SCANNING', 'Melbourne DC · Loader');
+  if (m.step === 'trip') return amScanList('Loading · MEL_UAT00045', [['Bag scanned', [['BAG035','BAG',1]]], ['Loose pieces scanned', AM_LOOSE]], 'DONE SCANNING', 'Melbourne DC → Sydney DC · Loader');
+  if (m.step === 'unload') return amScanList('Unloading · MEL_UAT00045', [['Bag scanned', [['BAG035','BAG',1]]], ['Loose pieces scanned', AM_LOOSE]], 'DONE SCANNING', 'Sydney DC · Unloader');
+  if (['bagC','tripC','unloadC'].includes(m.step)) return amConfirm(m.c);
+  if (m.step === 'sealed') return amPh('<div class="ra-okc">✓</div><div class="ra-rcv" style="text-align:center">BAG035 sealed</div><div class="ra-row"><span>Saved on the bag</span><b>' + m.bag.tot + ' pallets · ' + m.bag.K + ' keg</b></div><div class="ra-mut" style="text-align:center;margin-top:10px">No ledger row yet. A bag can be de-bagged or never loaded.</div>', 'Bag sealed', '<button class="ra-btn grn" data-act="amMmNext">START LOADING TRIP</button>');
+  if (m.step === 'frozen') return amPh('<div class="ra-okc">✓</div><div class="ra-rcv" style="text-align:center">MEL_UAT00045 frozen</div><div class="ra-row"><span>Sent row written</span><b>' + m.sent.tot + ' pallets · ' + m.sent.K + ' kegs</b></div><div class="ra-row"><span>Saved on the trip</span><b>extra_details.asset_counts.sent</b></div>', 'Trip frozen', '<button class="ra-btn blu" data-act="amMmNext">SWITCH TO SYDNEY DC · UNLOAD</button>');
+  const s = m.sent, g = m.got, gap = AM_K.filter(([k]) => s[k] !== g[k]).map(([k, l]) => (s[k] - g[k]) + ' ' + l);
+  return amPh('<div class="ra-okc">✓</div><div class="ra-rcv" style="text-align:center">Unloading finished</div><div class="ra-row"><span>Received row written</span><b>' + g.tot + ' pallets · ' + g.K + ' kegs</b></div>'
+    + '<div class="ra-row"><span>Sent vs received</span><b>' + (gap.length ? '<span class="ra-red">' + gap.join(', ') + ' short</span>' : 'Match') + '</b></div><div class="ra-mut" style="text-align:center;margin-top:10px">No one resolves the gap in the app. It shows in the report.</div>', 'Done', '<button class="ra-btn grn" data-act="amMmReset">START AGAIN</button>'); }
+function amMmSide(){ const m = AMS().mm, ex = { trip:'MEL_UAT00045', asset_counts:{ sent: m.sent ? { receiver:'HUB-SYD', pallets:m.sent.tot, chep:m.sent.C, loscam:m.sent.L, plain:m.sent.P, kegs:m.sent.K, at:'freeze' } : null, received: m.got ? { receiver:'HUB-SYD', pallets:m.got.tot, chep:m.got.C, loscam:m.got.L, plain:m.got.P, kegs:m.got.K, at:'finish_unloading' } : null } };
+  return '<div class="ra-pan"><h4>When rows are written (checked in projectx code)</h4><table class="ra-t"><thead><tr><th>Step</th><th>Trigger</th><th>Ledger</th></tr></thead><tbody>'
+    + [['Bag seal (confirm screen)','—','None. Counts saved on the bag'],['Trip loading (confirm screen)','—','None yet. Counts saved on the trip'],['<b>Freeze trip</b>','IST freeze → ISTLoadedEvent, status loaded, webhook “loaded”','<b>Sent</b> row: Hub MEL, Receiver Sydney DC. Not counted in Sydney’s balance'],['Unloading (confirm screen)','—','Counts saved on the trip'],['<b>Finish Unloading</b>','finishUnloading → ISTUnloadedEvent, status unloaded, webhook “unloaded”','<b>Received</b> row: Hub SYD, Receiver Sydney DC. Counted']].map(r => '<tr><td>' + r[0] + '</td><td class="muted">' + r[1] + '</td><td>' + r[2] + '</td></tr>').join('') + '</tbody></table>'
+    + '<div class="ra-mut" style="margin-top:6px">Freeze blocks any more loading, so the counts can’t change after it. If a trip can be unfrozen and frozen again, the workflow skips a second Sent row for the same trip.</div></div>'
+    + '<div class="ra-pan"><h4>Saved on the trip for the MM manifest and BI report (inter-stock-transfer · extra_details)</h4><pre class="am-pre">' + esc(JSON.stringify(ex, null, 2)) + '</pre></div>'
+    + '<div class="ra-pan"><h4>Rules</h4><dl class="ra-dl"><dt>Pallets</dt><dd>Prefilled from the PLT pieces scanned (pieces come from BC as CTN, KEG or PLT). The user can change the total; CHEP + Loscam + Plain must equal it.</dd><dt>Kegs</dt><dd>Prefilled from the KEG pieces scanned. At bag seal and loading it can go up, not below the scanned count. At unloading it can go down.</dd><dt>Trip = bags + loose</dt><dd>The trip screen adds the sealed bags’ counts (with their split) and the loose pieces. The loader only splits the loose pallets.</dd><dt>Receiver</dt><dd>Destination hub at loading, own hub at unloading, both prefilled and searchable in the address book (RAM).</dd><dt>Open</dt><dd>MM trip page on the web dashboard (sent vs received per trip): to design later.</dd></dl></div>'; }
+
+/* ---------- ledger + manual entry ---------- */
+function amRowsFor(hub){ return AMS().rows.filter(r => r.hub === hub); }
+function amChips(b){ return '<div class="am-chips">' + AM_K.map(([k, l, c]) => '<span style="color:' + c + '"><b>' + amN(b[k]) + '</b> ' + l + '</span>').join('') + '</div>'; }
+function amLedHome(){ const a = AMS(), L = a.led, q = (L.q || '').toLowerCase(), rows = amRowsFor(a.at), st = amHubStock(a.at);
+  const rc = [...new Set(rows.map(r => r.rcv))].filter(c => !q || amR(c).n.toLowerCase().includes(q));
+  return amPh('<div class="am-stock"><div class="ra-mut" style="margin:0 0 4px">Melbourne DC stock (worked out)</div>' + amChips(st) + '</div>'
+    + '<input id="amLq" class="ra-in" placeholder="Search receiver" value="' + esc(L.q || '') + '" style="margin:10px 0">'
+    + rc.map(c => { const r = amR(c), b = r.hub === a.at ? st : amBal(c, rows), sent = rows.filter(x => x.rcv === c && x.type === 'Sent');
+      return '<button class="al-ln2" style="border-left-color:' + (r.hub ? '#7A5AF8' : '#1D4ED8') + '" data-act="amLedOpen" data-arg="' + c + '"><div style="flex:1"><b>' + esc(r.n) + '</b>' + (r.hub ? ' <span class="ra-tag">hub</span>' : '') + amChips(b)
+        + (sent.length ? '<div class="ra-mut">+ ' + sent.reduce((x, s) => x + amPal(s), 0) + ' pallets sent on MM trips (not counted here)</div>' : '') + '</div><span>›</span></button>'; }).join(''),
+    'Asset ledger', '<button class="ra-btn grn" data-act="amTab" data-arg="man">+ MANUAL ENTRY</button>', 'Melbourne DC · rows recorded by this hub'); }
+function amLedRcv(){ const a = AMS(), c = a.led.sel, r = amR(c), rows = amRowsFor(a.at).filter(x => x.rcv === c).slice().reverse();
+  return amPh('<div class="ra-rcv">' + esc(r.n) + '</div><div class="ra-mut">' + r.code + '</div>' + amChips(amBal(c, amRowsFor(a.at)))
+    + rows.map(x => '<div class="am-ln" style="border-left-color:' + AM_TYPE[x.type] + '"><div class="am-lh"><span class="al-tag" style="color:' + AM_TYPE[x.type] + ';background:' + AM_TYPE[x.type] + '14">' + x.type + '</span><span class="ra-mut" style="margin:0">' + x.d + '</span></div>'
+      + '<div class="ra-mut" style="margin:2px 0">' + x.src + ' · ' + esc(x.ref) + '</div><div class="am-nums"><span>Pallets <b>' + amN(amPal(x)) + '</b></span>' + AM_K.map(([k, l]) => '<span>' + l + ' <b>' + amN(x[k]) + '</b></span>').join('') + '</div></div>').join(''),
+    'Receiver ledger', '<button class="ra-btn grn" data-act="amManFor" data-arg="' + c + '">+ MANUAL ENTRY FOR THIS RECEIVER</button>', 'Melbourne DC'); }
+function amManBlank(){ return { dir:'', rcv:'', rq:'', C:0, L:0, P:0, K:0, reason:'', note:'', tried:false, saved:null }; }
+function amManErr(f){ const e = []; if (!f.dir) e.push('Select Incoming or Outgoing'); if (!f.rcv) e.push('Select the receiver'); if (!(f.C + f.L + f.P + f.K)) e.push('Enter at least one count'); if (!f.reason) e.push('Select a reason'); if (!f.note.trim()) e.push('Add a comment'); return e; }
+function amMan(){ const f = AMS().man;
+  if (f.saved) { const x = f.saved; return amPh('<div class="ra-okc">✓</div><div class="ra-rcv" style="text-align:center">Entry saved</div><div class="ra-row"><span>Receiver</span><b>' + esc(amR(x.rcv).n) + '</b></div><div class="ra-row"><span>Type</span><b>' + x.type + '</b></div><div class="am-nums" style="margin-top:8px"><span>Pallets <b>' + amN(amPal(x)) + '</b></span>' + AM_K.map(([k, l]) => '<span>' + l + ' <b>' + amN(x[k]) + '</b></span>').join('') + '</div>', 'Manual entry', '<button class="ra-btn grn" data-act="amManNew">NEW ENTRY</button><button class="ra-btn blu" data-act="amTab" data-arg="led">VIEW LEDGER</button>'); }
+  const err = amManErr(f), sel = (id, ph, opts, v) => '<select id="' + id + '" class="ra-in"><option value="">' + ph + '</option>' + opts.map(o => '<option' + (v === o ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>';
+  return amPh('<div class="ra-lbl">Select action <span class="ra-req">*</span></div>' + sel('amDir', 'Incoming or Outgoing', ['Incoming','Outgoing'], f.dir)
+    + '<div class="ra-mut" style="margin:4px 0 12px">' + (f.dir === 'Outgoing' ? 'Outgoing = − on the receiver' : f.dir === 'Incoming' ? 'Incoming = + on the receiver' : 'Incoming adds (+), Outgoing removes (−)') + '</div>'
+    + amPick('man', f)
+    + '<div class="ra-grp">Counts</div>' + amCtr('man.C', f.C, 0, 'CHEP', '', 'b') + amCtr('man.L', f.L, 0, 'Loscam', '', 'r') + amCtr('man.P', f.P, 0, 'Plain', '', 'g') + amCtr('man.K', f.K, 0, 'Kegs', '', '')
+    + '<div class="ra-lbl" style="margin-top:10px">Reason <span class="ra-req">*</span></div>' + sel('amReason', 'Select reason', AM_REASONS, f.reason)
+    + '<div class="ra-lbl" style="margin-top:10px">Comment <span class="ra-req">*</span></div><input id="amNote" class="ra-in" placeholder="e.g. Weekly stocktake, bay 4" value="' + esc(f.note) + '">'
+    + (err.length && f.tried ? '<div class="ra-err">' + err.join('<br>') + '</div>' : ''),
+    'Manual entry', '<button class="ra-btn grn" data-act="amManSave">SAVE ENTRY</button>', 'Melbourne DC · Scott (hub manager)'); }
+function amTable(){ const a = AMS(), rows = (a.led.all ? a.rows : amRowsFor(a.at)).slice().reverse();
+  return '<div class="ra-pan"><h4>Ledger table (one row per transaction) <button class="btn sm" style="float:right" data-act="amAll">' + (a.led.all ? 'Show Melbourne DC only' : 'Show all hubs (TM / report view)') + '</button></h4><div class="tscroll"><table class="ra-t"><thead><tr><th>Date</th><th>Hub</th><th>Receiver</th><th>Source</th><th>Type</th><th class="num">Pallets</th><th class="num">CHEP</th><th class="num">Loscam</th><th class="num">Plain</th><th class="num">Kegs</th></tr></thead><tbody>'
+    + rows.map(r => '<tr' + (r.type === 'Sent' ? ' style="color:#98A2B3"' : '') + '><td class="nw">' + r.d + '</td><td>' + r.hub + '</td><td>' + esc(amR(r.rcv).n) + '</td><td>' + r.src + '<div class="muted small">' + esc(r.ref) + '</div></td><td><span class="al-tag" style="color:' + AM_TYPE[r.type] + ';background:' + AM_TYPE[r.type] + '14">' + r.type + '</span></td><td class="num"><b>' + amN(amPal(r)) + '</b></td>' + AM_K.map(([k]) => '<td class="num">' + amN(r[k]) + '</td>').join('') + '</tr>').join('')
+    + '</tbody></table></div><div class="ra-mut" style="margin-top:6px">+ = the receiver now holds more, − = fewer. Pallets = CHEP + Loscam + Plain. Sent rows (grey) show what left on an MM trip and do not count in the receiver’s balance; the Received row does.</div></div>'
+    + '<div class="ra-pan"><h4>Balances</h4><dl class="ra-dl"><dt>Receiver balance</dt><dd>Sum of the receiver’s rows, Sent rows left out. Toorak Cellars: delivered +3, collected −2 → +1.</dd><dt>Hub stock</dt><dd>Rows where the hub is the receiver (opening balance, manual, Received) minus every row the hub recorded for someone else (delivered, collected, sent).</dd><dt>Who sees what</dt><dd>Hub users see and enter rows for their own hub; receiver search shows everyone, other hubs included. Manual entry: hub manager role. Transport manager and the BI report see all hubs.</dd><dt>Storage</dt><dd>projectx returnableassetmovement (built for Lux), extended with receiver, hub, trip, source, type and the four asset types. Lux keeps one net row per stop; BAM keeps Delivered and Collected separately, also when the net is 0.</dd><dt>Not tracked</dt><dd>3PL carrier deliveries (manual entry if needed).</dd></dl></div>'; }
+
+function pageAl(){ const a = AMS(), t = a.tab;
+  const tabs = '<div class="ra-tabs">' + [['mm','1 · Middle mile: bag, freeze, unload'],['led','2 · Ledger'],['man','3 · Manual entry']].map(([k, l]) => '<button class="' + (t === k ? 'on' : '') + '" data-act="amTab" data-arg="' + k + '">' + l + '</button>').join('') + '</div>';
+  const phone = t === 'mm' ? amMmScreen() : t === 'man' ? amMan() : (a.led.step === 'rcv' ? amLedRcv() : amLedHome());
+  const side = t === 'mm' ? amMmSide() + amTable() : amTable();
+  return '<div class="ph"><div><h1>Hub Ops app · Asset ledger</h1><div class="small muted">Pallets (CHEP, Loscam, plain) and kegs per receiver · design after the BAM asset workshop, 10 Dec · TKT-119711</div></div></div>' + tabs
+    + '<div class="ra-wrap"><div>' + phone + '</div><div class="ra-side">' + side + '</div></div>'; }
 Object.assign(A, {
-  alFilter(k){ AL().filter = k; },
-  alNew(){ const a = AL(); a.f = alBlank(); a.tried = false; a.step = 'add'; },
-  alHome(){ AL().step = 'home'; },
-  alGo(k){ AL().step = k; },
-  alOpen(id){ const a = AL(); a.sel = id; a.step = 'detail'; },
-  alSet(x){ const [k, v] = x.split('|'); AL().f[k] = v; },
-  alQ(d){ const f = AL().f; f.q = Math.max(0, f.q + (d === '+' ? 1 : -1)); },
-  alPhoto(){ AL().f.photo = !AL().f.photo; },
-  alRev(id){ const a = AL(), l = a.lines.find(x => x.id === id); a.f = Object.assign(alBlank(), { acct: l.acct === 'MEL' ? 'HUB' : 'RCV', rcv: l.acct === 'MEL' ? '' : l.acct, at:l.at, dir: l.q < 0 ? '+' : '-', q: Math.abs(l.q), reason:'Count correction', ref: id, rev:id }); a.tried = false; a.step = 'add'; },
-  alSave(){ const a = AL(), f = a.f; a.tried = true; if (alErrs().length) return;
-    const id = 'AL-' + String(24 + a.lines.length).padStart(4, '0');
-    a.lines.push({ id, d:'08 Dec ' + new Date().toTimeString().slice(0, 5), acct: f.acct === 'HUB' ? 'MEL' : f.rcv, at:f.at, q: f.dir === '+' ? f.q : -f.q, src: f.reason === 'Opening balance' ? 'Opening balance' : 'Adjustment', ref: f.ref || '—', by:'Scott (TM)', reason:f.reason, note:f.note });
-    a.last = id; a.step = 'saved'; },
+  amTab(k){ const a = AMS(); a.tab = k; if (k === 'led') a.led.step = 'home'; if (k === 'man' && a.man.saved) a.man = amManBlank(); },
+  amAll(){ AMS().led.all = !AMS().led.all; },
+  amLedOpen(c){ const L = AMS().led; L.sel = c; L.step = 'rcv'; },
+  amManFor(c){ const a = AMS(); a.man = Object.assign(amManBlank(), { rcv:c }); a.tab = 'man'; },
+  amManNew(){ AMS().man = amManBlank(); },
+  amBack(){ const a = AMS(); if (a.tab === 'led') a.led.step = 'home'; else if (a.tab === 'mm') { const o = ['bag','bagC','sealed','trip','tripC','frozen','unload','unloadC','done'], m = a.mm, i = o.indexOf(m.step); if (i > 0 && !['sealed','frozen','done'].includes(m.step)) m.step = o[i - 1]; } },
+  amInc(x){ const [path, d] = x.split('|'), ks = path.split('.'), k = ks.pop(), o = amGet(ks.join('.')), c = (AMS().mm.c === o ? o : null);
+    let v = o[k] + +d; if (k === 'K' && o.kMin != null) v = Math.max(o.kMin, v); o[k] = Math.max(0, v); },
+  amROpen(path){ const o = amGet(path); o.rOpen = true; o.rq = ''; },
+  amRSet(x){ const [path, code] = x.split('|'), o = amGet(path); o.rcv = code; o.rOpen = false; o.rq = ''; },
+  amManSave(){ const a = AMS(), f = a.man; f.tried = true; if (amManErr(f).length) return; const s = f.dir === 'Outgoing' ? -1 : 1;
+    const row = amRow(amNow(), a.at, f.rcv, 'Manual', f.reason + ' · ' + f.note, f.dir, s * f.C, s * f.L, s * f.P, s * f.K, 'Scott (hub manager)'); a.rows.push(row); f.saved = row; },
+  amMmReset(){ AMS().mm = amMmInit(); },
+  amMmNext(){ const a = AMS(), m = a.mm;
+    if (m.c && ['bagC','tripC','unloadC'].includes(m.step)) { m.c.tried = true; if (amCErr(m.c).length) return; }
+    if (m.step === 'bag') { m.c = amConfirmInit('bag'); m.step = 'bagC'; }
+    else if (m.step === 'bagC') { m.bag = Object.assign({}, m.c); m.c = null; m.step = 'sealed'; }
+    else if (m.step === 'sealed') m.step = 'trip';
+    else if (m.step === 'trip') { m.c = amConfirmInit('load'); m.step = 'tripC'; }
+    else if (m.step === 'tripC') { m.sent = Object.assign({}, m.c); m.c = null; m.step = 'frozen'; a.rows.push(amRow(amNow(), 'MEL', m.sent.rcv, 'MM trip', 'MEL_UAT00045', 'Sent', m.sent.C, m.sent.L, m.sent.P, m.sent.K, 'Loader MEL')); }
+    else if (m.step === 'frozen') m.step = 'unload';
+    else if (m.step === 'unload') { m.c = amConfirmInit('unload'); m.step = 'unloadC'; }
+    else if (m.step === 'unloadC') { m.got = Object.assign({}, m.c); m.c = null; m.step = 'done'; a.rows.push(amRow(amNow(), 'SYD', m.got.rcv, 'MM trip', 'MEL_UAT00045', 'Received', m.got.C, m.got.L, m.got.P, m.got.K, 'Unloader SYD')); } },
 });
-document.addEventListener('input', e => { const id = e.target.id; if (!['alRef','alNote','alQty','alQ'].includes(id) || !S.al) return;
-  if (id === 'alQ') S.al.q = e.target.value; else if (id === 'alQty') S.al.f.q = parseInt(e.target.value.replace(/\D/g, '') || '0', 10); else S.al.f[id === 'alRef' ? 'ref' : 'note'] = e.target.value; render.keep = true; render(); const n = document.getElementById(id); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
-document.addEventListener('change', e => { const id = e.target.id; if (!['alRcv','alReason','alDir','alAt'].includes(id) || !S.al) return;
-  S.al.f[{ alRcv:'rcv', alReason:'reason', alDir:'dir', alAt:'at' }[id]] = e.target.value; render.keep = true; render(); });
+document.addEventListener('input', e => { const id = e.target.id; if (!['amRq','amLq','amNote'].includes(id) || !S.am) return;
+  if (id === 'amRq') { const o = amGet(e.target.dataset.path); o.rq = e.target.value; o.rOpen = true; } else if (id === 'amLq') S.am.led.q = e.target.value; else S.am.man.note = e.target.value;
+  render.keep = true; render(); const n = document.getElementById(id); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } });
+document.addEventListener('change', e => { const id = e.target.id; if (!['amDir','amReason'].includes(id) || !S.am) return;
+  S.am.man[id === 'amDir' ? 'dir' : 'reason'] = e.target.value; render.keep = true; render(); });
+
 /* ===== /RIDER APP ===== */
 document.addEventListener('click', e => {
   const t = e.target;
